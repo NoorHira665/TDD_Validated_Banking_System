@@ -8,13 +8,13 @@ public class CertificateOfDepositTest {
 
 	@BeforeEach
 	public void setUp() {
-		certificateOfDeposit = new CertificateOfDeposit(2.1, 400);
+		certificateOfDeposit = new CertificateOfDeposit(AccountTest.APR, AccountTest.TEST_BALANCE);
 	}
 
 	@Test
 	public void starting_balance_of_cd_is_given_starting_balance() {
 		double actual = certificateOfDeposit.getBalance();
-		assertEquals(400, actual);
+		assertEquals(AccountTest.TEST_BALANCE, actual);
 
 	}
 

@@ -2,13 +2,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Bank {
-	private Map<String, Object> accounts;
+	private Map<String, Account> accounts;
 
 	Bank() {
 		accounts = new HashMap<>();
 	}
 
-	public Map<String, Object> getAccounts() {
+	public Map<String, Account> getAccounts() {
 		return accounts;
 	}
 

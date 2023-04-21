@@ -1,6 +1,6 @@
 public abstract class Account {
 	double balance;
-	double apr;
+	private double apr;
 
 	public Account(double apr) {
 		this.apr = apr;
