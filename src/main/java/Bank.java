@@ -15,4 +15,12 @@ public class Bank {
 	public void addAccount(String accountId, Account account) {
 		accounts.put(accountId, account);
 	}
+
+	public void addMoneyThroughBank(String accountId, double amount) {
+		accounts.get(accountId).depositMoney(amount);
+	}
+
+	public void withdrawMoneyThroughBank(String accountId, double amount) {
+		accounts.get(accountId).withdrawMoney(amount);
+	}
 }

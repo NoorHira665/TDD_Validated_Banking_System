@@ -52,7 +52,7 @@ public class BankTest {
 	@Test
 	public void bank_can_deposit_money_by_id() {
 		bank.addAccount(ACCOUNT_ID_1, savingsAccountTest);
-		bank.getAccounts().get(ACCOUNT_ID_1).depositMoney(AccountTest.TEST_BALANCE);
+		bank.addMoneyThroughBank(ACCOUNT_ID_1, AccountTest.TEST_BALANCE);
 		double actual = AccountTest.TEST_BALANCE;
 		assertEquals(actual, bank.getAccounts().get(ACCOUNT_ID_1).getBalance());
 	}
@@ -60,8 +60,8 @@ public class BankTest {
 	@Test
 	public void bank_can_deposit_money_twice() {
 		bank.addAccount(ACCOUNT_ID_1, savingsAccountTest);
-		bank.getAccounts().get(ACCOUNT_ID_1).depositMoney(AccountTest.TEST_BALANCE);
-		bank.getAccounts().get(ACCOUNT_ID_1).depositMoney(AccountTest.TEST_BALANCE);
+		bank.addMoneyThroughBank(ACCOUNT_ID_1, AccountTest.TEST_BALANCE);
+		bank.addMoneyThroughBank(ACCOUNT_ID_1, AccountTest.TEST_BALANCE);
 		double actual = 2 * AccountTest.TEST_BALANCE;
 		assertEquals(actual, bank.getAccounts().get(ACCOUNT_ID_1).getBalance());
 	}
@@ -69,7 +69,7 @@ public class BankTest {
 	@Test
 	public void bank_can_withdraw_money_by_id() {
 		bank.addAccount(ACCOUNT_ID_1, cdAccountTest);
-		bank.getAccounts().get(ACCOUNT_ID_1).withdrawMoney(AccountTest.TEST_WITHDRAWAL);
+		bank.withdrawMoneyThroughBank(ACCOUNT_ID_1, AccountTest.TEST_WITHDRAWAL);
 		double actual = AccountTest.TEST_BALANCE - AccountTest.TEST_WITHDRAWAL;
 		assertEquals(actual, bank.getAccounts().get(ACCOUNT_ID_1).getBalance());
 	}
@@ -77,8 +77,8 @@ public class BankTest {
 	@Test
 	public void bank_can_withdraw_money_twice() {
 		bank.addAccount(ACCOUNT_ID_1, cdAccountTest);
-		bank.getAccounts().get(ACCOUNT_ID_1).withdrawMoney(AccountTest.TEST_WITHDRAWAL);
-		bank.getAccounts().get(ACCOUNT_ID_1).withdrawMoney(AccountTest.TEST_WITHDRAWAL);
+		bank.withdrawMoneyThroughBank(ACCOUNT_ID_1, AccountTest.TEST_WITHDRAWAL);
+		bank.withdrawMoneyThroughBank(ACCOUNT_ID_1, AccountTest.TEST_WITHDRAWAL);
 		double actual = AccountTest.TEST_BALANCE - 2 * AccountTest.TEST_WITHDRAWAL;
 		assertEquals(actual, bank.getAccounts().get(ACCOUNT_ID_1).getBalance());
 	}

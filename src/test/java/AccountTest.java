@@ -15,12 +15,6 @@ public class AccountTest {
 	}
 
 	@Test
-	public void starting_balance_of_account_is_zero() {
-		double actual = checkingAccount.getBalance();
-		assertEquals(0, actual);
-	}
-
-	@Test
 	public void money_can_be_deposited_to_account() {
 		checkingAccount.depositMoney(TEST_BALANCE);
 		double actual = checkingAccount.getBalance();

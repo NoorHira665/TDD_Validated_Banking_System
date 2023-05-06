@@ -4,6 +4,7 @@ public abstract class Account {
 
 	public Account(double apr) {
 		this.apr = apr;
+		this.balance = 0;
 	}
 
 	public double getBalance() {
