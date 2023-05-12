@@ -1,5 +1,9 @@
 public class CreateCommandValidator extends CommandValidator {
 
+	public CreateCommandValidator(Bank bank) {
+		super(bank);
+	}
+
 	boolean validate(String[] inputString) {
 		if (isAccountTypeValid(inputString[1]) && isAccountIDValid(inputString[2])
 				&& isAccountAPRValid(inputString[3])) {

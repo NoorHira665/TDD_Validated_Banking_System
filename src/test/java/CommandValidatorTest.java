@@ -6,10 +6,21 @@ import org.junit.jupiter.api.Test;
 
 public class CommandValidatorTest {
 	CommandValidator commandValidator;
+	SavingsAccount savingsAccountTest;
+	Bank bank;
 
 	@BeforeEach
 	void setUp() {
-		commandValidator = new CommandValidator();
+		bank = new Bank();
+		commandValidator = new CommandValidator(bank);
+		savingsAccountTest = new SavingsAccount(0.1);
+
+	}
+
+	@Test
+	void missing_command() {
+		boolean actual = commandValidator.validate("savings 12345678 0.0");
+		assertFalse(actual);
 	}
 
 	@Test
@@ -92,5 +103,8 @@ public class CommandValidatorTest {
 
 	@Test
 	void ID_should_be_unique() {
+		bank.addAccount("12345678", savingsAccountTest);
+		boolean actual = commandValidator.validate("create checking 12345678 0.0");
+		assertFalse(actual);
 	}
 }

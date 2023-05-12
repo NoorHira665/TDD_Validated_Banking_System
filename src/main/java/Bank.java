@@ -23,4 +23,12 @@ public class Bank {
 	public void withdrawMoneyThroughBank(String accountId, double amount) {
 		accounts.get(accountId).withdrawMoney(amount);
 	}
+
+	public boolean accountExistsByQuickID(String accountId) {
+		if (accounts.get(accountId) != null) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 }
