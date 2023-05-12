@@ -43,6 +43,24 @@ public class CreateCommandValidatorTest {
 	}
 
 	@Test
+	void account_APR_does_not_have_to_be_floating_point() {
+		boolean actual = commandValidator.validate("create checking 12345678 4");
+		assertTrue(actual);
+	}
+
+	@Test
+	void account_APR_can_have_two_decimal_points() {
+		boolean actual = commandValidator.validate("create checking 12345678 4.35");
+		assertTrue(actual);
+	}
+
+	@Test
+	void account_APR_can_be_zero() {
+		boolean actual = commandValidator.validate("create checking 12345678 0.0");
+		assertTrue(actual);
+	}
+
+	@Test
 	void account_APR_accepts_lower_limit() {
 		boolean actual = commandValidator.validate("create checking 12345678 0");
 		assertTrue(actual);
@@ -56,13 +74,13 @@ public class CreateCommandValidatorTest {
 
 	@Test
 	void account_APR_not_below_0() {
-		boolean actual = commandValidator.validate("create checking 12345678 -1");
+		boolean actual = commandValidator.validate("create checking 12345678 -0.1");
 		assertFalse(actual);
 	}
 
 	@Test
 	void account_APR_not_above_10() {
-		boolean actual = commandValidator.validate("create checking 12345678 11");
+		boolean actual = commandValidator.validate("create checking 12345678 10.1");
 		assertFalse(actual);
 	}
 
