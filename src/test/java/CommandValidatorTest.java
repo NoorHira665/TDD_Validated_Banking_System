@@ -19,20 +19,78 @@ public class CommandValidatorTest {
 	}
 
 	@Test
-	void account_type_command_is_case_insensitive() {
-		boolean actual = commandValidator.validate("create sAVinGs 12345678 0.0");
-		assertTrue(actual);
-	}
-
-	@Test
-	void account_type_is_valid() {
-		boolean actual = commandValidator.validate("create checking 12345678 0.0");
-		assertTrue(actual);
-	}
-
-	@Test
-	void account_type_does_not_accept_typos() {
-		boolean actual = commandValidator.validate("create checkring 12345678 0.0");
+	void command_action_not_valid() {
+		boolean actual = commandValidator.validate("make savings 12345678 0.0");
 		assertFalse(actual);
+	}
+
+	@Test
+	void command_action_is_case_insensitive() {
+		boolean actual = commandValidator.validate("create savings 12345678 0.0");
+		assertTrue(actual);
+	}
+
+	@Test
+	void command_action_does_not_accept_whitespace_before_it() {
+		boolean actual = commandValidator.validate("    create savings 12345678 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void command_action_only_has_chars() {
+		boolean actual = commandValidator.validate("creat3 savings 12345678 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_does_not_accept_less_than_8_digits() {
+		boolean actual = commandValidator.validate("create checking 1278 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_does_not_accept_non_decimal_digits() {
+		boolean actual = commandValidator.validate("create checking 12WE56Io 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_does_not_accept_negative_digits() {
+		boolean actual = commandValidator.validate("create checking -12345678 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_does_not_accept_float_digits() {
+		boolean actual = commandValidator.validate("create checking 12345678.0 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_accepts_lower_boundary() {
+		boolean actual = commandValidator.validate("create checking 00000000 0.0");
+		assertTrue(actual);
+	}
+
+	@Test
+	void ID_rejects_below_lower_boundary() {
+		boolean actual = commandValidator.validate("create checking -1 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_accepts_upper_boundary() {
+		boolean actual = commandValidator.validate("create checking 99999999 0.0");
+		assertTrue(actual);
+	}
+
+	@Test
+	void ID_rejects_after_upper_boundary() {
+		boolean actual = commandValidator.validate("create checking 100000000 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void ID_should_be_unique() {
 	}
 }

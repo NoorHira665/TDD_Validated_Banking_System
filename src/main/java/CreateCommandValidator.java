@@ -1,0 +1,32 @@
+public class CreateCommandValidator extends CommandValidator {
+
+	boolean validate(String[] inputString) {
+		if (isAccountTypeValid(inputString[1]) && isAccountIDValid(inputString[2])
+				&& isAccountAPRValid(inputString[3])) {
+			return true;
+		}
+		return false;
+	}
+
+	private boolean isAccountAPRValid(String inputApr) {
+		try {
+			double numApr = Double.parseDouble(inputApr);
+			if (numApr >= 0 && numApr <= 10) {
+				return true;
+			} else {
+				return false;
+			}
+		} catch (NumberFormatException e) {
+			return false;
+		}
+
+	}
+
+	private boolean isAccountTypeValid(String accountType) {
+		if (accountType.equalsIgnoreCase("checking") || accountType.equalsIgnoreCase("savings")
+				|| accountType.equalsIgnoreCase("cd")) {
+			return true;
+		}
+		return false;
+	}
+}

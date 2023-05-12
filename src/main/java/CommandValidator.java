@@ -1,19 +1,20 @@
 public class CommandValidator {
 
-	private boolean IsAccountTypeValid(String accountType) {
-		if (accountType.equalsIgnoreCase("checking") || accountType.equalsIgnoreCase("savings")
-				|| accountType.equalsIgnoreCase("cd")) {
+	public boolean isAccountIDValid(String idString) {
+		if (idString.matches("\\d+") && idString.length() == 8) {
 			return true;
 		}
 		return false;
 	}
 
 	public boolean validate(String inputString) {
-		String[] words = inputString.split("\\s");
-		if (IsAccountTypeValid(words[1])) {
-			return true;
+		String[] inputSplit = inputString.split("\\s");
+		if (inputSplit[0].equalsIgnoreCase("create")) {
+			CreateCommandValidator validator = new CreateCommandValidator();
+			return validator.validate(inputSplit);
+
 		}
 		return false;
-
 	}
+
 }
