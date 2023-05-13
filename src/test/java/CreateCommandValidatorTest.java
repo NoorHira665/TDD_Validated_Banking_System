@@ -140,4 +140,12 @@ public class CreateCommandValidatorTest {
 		assertTrue(actual);
 	}
 
+	@Test
+	void account_ID_is_unique() {
+		SavingsAccount savingsAccountTest = new SavingsAccount(2);
+		bank.addAccount("12345678", savingsAccountTest);
+		boolean actual = commandValidator.validate("create savings 12345678 1");
+		assertFalse(actual);
+	}
+
 }

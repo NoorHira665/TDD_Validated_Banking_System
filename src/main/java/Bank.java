@@ -28,7 +28,11 @@ public class Bank {
 		if (accounts.get(accountId) != null) {
 			return true;
 		} else {
-			return true;
+			return false;
 		}
+	}
+
+	public Account getAccountById(String accountId) {
+		return accounts.get(accountId);
 	}
 }

@@ -18,7 +18,12 @@ public class CreateCommandValidator extends CommandValidator {
 
 	@Override
 	public boolean isAccountIDValid(String idString) {
-		return super.isAccountIDValid(idString);
+		boolean isParentValid = super.isAccountIDValid(idString);
+		if (isParentValid && bank.accountExistsByQuickID(idString) == false) {
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 	private boolean IsCdAccountValid(String[] inputString) {
