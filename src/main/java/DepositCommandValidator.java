@@ -5,8 +5,8 @@ public class DepositCommandValidator extends CommandValidator {
 	}
 
 	boolean validate(String[] inputString) {
-		if (isAccountIDValid(inputString[1]) && bank.accountExistsByQuickID(inputString[1])
-				&& IsDepositAmountValid(inputString)) {
+		if (inputStringHasEnoughComponents(inputString) && isAccountIDValid(inputString[1])
+				&& bank.accountExistsByQuickID(inputString[1]) && IsDepositAmountValid(inputString)) {
 			return true;
 		} else {
 			return false;
@@ -22,6 +22,15 @@ public class DepositCommandValidator extends CommandValidator {
 				return false;
 			}
 		} catch (NumberFormatException e) {
+			return false;
+		}
+	}
+
+	@Override
+	public boolean inputStringHasEnoughComponents(String[] inputString) {
+		if (inputString.length == 3) {
+			return true;
+		} else {
 			return false;
 		}
 	}

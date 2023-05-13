@@ -13,6 +13,10 @@ public class CommandValidator {
 		return false;
 	}
 
+	public boolean inputStringHasEnoughComponents(String[] inputString) {
+		return (inputString.length >= 4);
+	}
+
 	public boolean validate(String inputString) {
 		String[] inputSplit = inputString.split("\\s");
 		if (inputSplit[0].equalsIgnoreCase("create")) {

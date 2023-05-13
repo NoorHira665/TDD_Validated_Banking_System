@@ -22,7 +22,7 @@ public class CreateCommandValidatorTest {
 
 	@Test
 	void account_type_command_is_case_insensitive() {
-		boolean actual = commandValidator.validate("create checkInG 12345678 0.0");
+		boolean actual = commandValidator.validate("create CHEckInG 12345678 0.0");
 		assertTrue(actual);
 	}
 
@@ -123,13 +123,13 @@ public class CreateCommandValidatorTest {
 	}
 
 	@Test
-	void cd_account_starting_balance_rejects_above_upper_boundary() {
+	void cd_account_starting_balance_rejects_above_upper_limit() {
 		boolean actual = commandValidator.validate("create cd 12345678 1 10001");
 		assertFalse(actual);
 	}
 
 	@Test
-	void cd_account_starting_balance_rejects_below_lower_boundary() {
+	void cd_account_starting_balance_rejects_below_lower_limit() {
 		boolean actual = commandValidator.validate("create cd 12345678 1 999");
 		assertFalse(actual);
 	}
@@ -141,11 +141,17 @@ public class CreateCommandValidatorTest {
 	}
 
 	@Test
-	void account_ID_is_unique() {
+	void account_ID_is_not_unique() {
 		SavingsAccount savingsAccountTest = new SavingsAccount(2);
 		bank.addAccount("12345678", savingsAccountTest);
 		boolean actual = commandValidator.validate("create savings 12345678 1");
 		assertFalse(actual);
+	}
+
+	@Test
+	void account_ID_is_unique() {
+		boolean actual = commandValidator.validate("create savings 55555555 1");
+		assertTrue(actual);
 	}
 
 }

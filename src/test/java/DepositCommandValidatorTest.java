@@ -27,6 +27,18 @@ public class DepositCommandValidatorTest {
 	}
 
 	@Test
+	void deposit_command_does_not_have_enough_components() {
+		boolean actual = commandValidator.validate("deposit 2500");
+		assertFalse(actual);
+	}
+
+	@Test
+	void deposit_command_has_extra_components() {
+		boolean actual = commandValidator.validate("deposit 12345678 2500 43");
+		assertFalse(actual);
+	}
+
+	@Test
 	void deposit_command_is_case_insensitive() {
 		boolean actual = commandValidator.validate("dePOsit 12345678 2500");
 		assertTrue(actual);
@@ -119,7 +131,7 @@ public class DepositCommandValidatorTest {
 	}
 
 	@Test
-	void account_must_exist_before_deposit() {
+	void cant_deposit_without_adding_account_in_bank() {
 		boolean actual = commandValidator.validate("deposit 22222222 100");
 		assertFalse(actual);
 	}

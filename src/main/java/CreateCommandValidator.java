@@ -5,8 +5,8 @@ public class CreateCommandValidator extends CommandValidator {
 	}
 
 	boolean validate(String[] inputString) {
-		if (isAccountTypeValid(inputString[1]) && isAccountIDValid(inputString[2])
-				&& isAccountAPRValid(inputString[3])) {
+		if (inputStringHasEnoughComponents(inputString) && isAccountTypeValid(inputString[1])
+				&& isAccountIDValid(inputString[2]) && isAccountAPRValid(inputString[3])) {
 			if (inputString[1].equalsIgnoreCase("cd")) {
 				return IsCdAccountValid(inputString);
 			}
@@ -69,4 +69,5 @@ public class CreateCommandValidator extends CommandValidator {
 		}
 		return false;
 	}
+
 }

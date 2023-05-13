@@ -18,8 +18,26 @@ public class CommandValidatorTest {
 	}
 
 	@Test
-	void missing_command() {
+	void command_action_missing() {
 		boolean actual = commandValidator.validate("savings 12345678 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void only_one_command_component() {
+		boolean actual = commandValidator.validate("create");
+		assertFalse(actual);
+	}
+
+	@Test
+	void only_two_command_components() {
+		boolean actual = commandValidator.validate("create savings");
+		assertFalse(actual);
+	}
+
+	@Test
+	void only_three_command_components() {
+		boolean actual = commandValidator.validate("create savings 12345678");
 		assertFalse(actual);
 	}
 
@@ -31,7 +49,7 @@ public class CommandValidatorTest {
 
 	@Test
 	void command_action_not_valid() {
-		boolean actual = commandValidator.validate("make savings 12345678 0.0");
+		boolean actual = commandValidator.validate("foobar savings 12345678 0.0");
 		assertFalse(actual);
 	}
 
@@ -45,6 +63,19 @@ public class CommandValidatorTest {
 	void command_action_does_not_accept_whitespace_before_it() {
 		boolean actual = commandValidator.validate("    create savings 12345678 0.0");
 		assertFalse(actual);
+	}
+
+	@Test
+	void command_does_not_accept_whitespace_between_it() {
+		boolean actual = commandValidator.validate("create     savings 12345678 0.0");
+		assertFalse(actual);
+	}
+
+	@Test
+
+	void command_accept_whitespace_at_end() {
+		boolean actual = commandValidator.validate("create savings 12345678 0.0    ");
+		assertTrue(actual);
 	}
 
 	@Test
