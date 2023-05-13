@@ -1,5 +1,11 @@
 public class CreateCommandValidator extends CommandValidator {
 
+	private final int CD_COMMAND_LENGTH = 5;
+	private final double CD_MAX_BALANCE = 10000;
+	private final double CD_MIN_BALANCE = 1000;
+	private final double MAX_APR = 10.0;
+	private final double MIN_APR = 0.0;
+
 	public CreateCommandValidator(Bank bank) {
 		super(bank);
 	}
@@ -27,10 +33,11 @@ public class CreateCommandValidator extends CommandValidator {
 	}
 
 	private boolean IsCdAccountValid(String[] inputString) {
-		if (inputString.length != 5) {
+		if (inputString.length != CD_COMMAND_LENGTH) {
 			return false;
 		} else {
-			return IsCdAccountStartingBalanceValid(inputString[4]);
+			String startingBalance = inputString[4];
+			return IsCdAccountStartingBalanceValid(startingBalance);
 		}
 
 	}
@@ -38,7 +45,7 @@ public class CreateCommandValidator extends CommandValidator {
 	private boolean IsCdAccountStartingBalanceValid(String inputBalance) {
 		try {
 			double numBalance = Double.parseDouble(inputBalance);
-			if (numBalance >= 1000 && numBalance <= 10000) {
+			if (numBalance >= CD_MIN_BALANCE && numBalance <= CD_MAX_BALANCE) {
 				return true;
 			} else {
 				return false;
@@ -51,7 +58,7 @@ public class CreateCommandValidator extends CommandValidator {
 	private boolean isAccountAPRValid(String inputApr) {
 		try {
 			double numApr = Double.parseDouble(inputApr);
-			if (numApr >= 0 && numApr <= 10) {
+			if (numApr >= MIN_APR && numApr <= MAX_APR) {
 				return true;
 			} else {
 				return false;
