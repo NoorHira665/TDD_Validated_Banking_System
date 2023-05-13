@@ -16,16 +16,21 @@ public class CreateCommandValidator extends CommandValidator {
 		}
 	}
 
+	@Override
+	public boolean isAccountIDValid(String idString) {
+		return super.isAccountIDValid(idString);
+	}
+
 	private boolean IsCdAccountValid(String[] inputString) {
 		if (inputString.length != 5) {
 			return false;
 		} else {
-			return IsAccountStartingBalanceValid(inputString[4]);
+			return IsCdAccountStartingBalanceValid(inputString[4]);
 		}
 
 	}
 
-	private boolean IsAccountStartingBalanceValid(String inputBalance) {
+	private boolean IsCdAccountStartingBalanceValid(String inputBalance) {
 		try {
 			double numBalance = Double.parseDouble(inputBalance);
 			if (numBalance >= 1000 && numBalance <= 10000) {

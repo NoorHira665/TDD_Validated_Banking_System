@@ -18,4 +18,10 @@ public class CertificateOfDepositTest {
 
 	}
 
+	@Test
+	public void get_max_deposit() {
+		double actual = -1;
+		assertEquals(certificateOfDeposit.getMaxDeposit(), actual);
+	}
+
 }

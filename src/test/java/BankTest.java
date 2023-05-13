@@ -82,4 +82,12 @@ public class BankTest {
 		double actual = AccountTest.TEST_BALANCE - 2 * AccountTest.TEST_WITHDRAWAL;
 		assertEquals(actual, bank.getAccounts().get(ACCOUNT_ID_1).getBalance());
 	}
+
+	@Test
+	public void account_exists_in_bank() {
+		bank.addAccount(ACCOUNT_ID_1, checkingAccountTest);
+		boolean actual = bank.accountExistsByQuickID(ACCOUNT_ID_1);
+		assertTrue(actual);
+	}
+
 }

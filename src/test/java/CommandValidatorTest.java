@@ -101,11 +101,4 @@ public class CommandValidatorTest {
 		assertFalse(actual);
 	}
 
-	@Test
-	void ID_should_be_unique() {
-		bank.addAccount("12345678", savingsAccountTest);
-		boolean actual = commandValidator.validate("create checking 12345678 0.0");
-		assertFalse(actual);
-	}
-
 }

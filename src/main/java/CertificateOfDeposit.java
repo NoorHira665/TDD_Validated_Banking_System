@@ -4,4 +4,8 @@ public class CertificateOfDeposit extends Account {
 		this.balance = balance;
 	}
 
+	@Override
+	public double getMaxDeposit() {
+		return -1;
+	}
 }

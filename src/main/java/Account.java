@@ -25,4 +25,7 @@ public abstract class Account {
 	public double getApr() {
 		return apr;
 	}
+
+	public abstract double getMaxDeposit();
+
 }

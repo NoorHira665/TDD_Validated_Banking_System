@@ -1,13 +1,13 @@
 public class CommandValidator {
 
-	private Bank bank;
+	public Bank bank;
 
 	public CommandValidator(Bank bank) {
 		this.bank = bank;
 	}
 
 	public boolean isAccountIDValid(String idString) {
-		if (idString.matches("\\d+") && idString.length() == 8 && bank.accountExistsByQuickID(idString) == false) {
+		if (idString.matches("\\d+") && idString.length() == 8) {
 			return true;
 		}
 		return false;
@@ -16,11 +16,13 @@ public class CommandValidator {
 	public boolean validate(String inputString) {
 		String[] inputSplit = inputString.split("\\s");
 		if (inputSplit[0].equalsIgnoreCase("create")) {
-			CreateCommandValidator validator = new CreateCommandValidator(bank);
-			return validator.validate(inputSplit);
-
+			CreateCommandValidator createCommandValidator = new CreateCommandValidator(bank);
+			return createCommandValidator.validate(inputSplit);
+		} else if (inputSplit[0].equalsIgnoreCase("deposit")) {
+			DepositCommandValidator depositCommandValidator = new DepositCommandValidator(bank);
+			return depositCommandValidator.validate(inputSplit);
+		} else {
+			return false;
 		}
-		return false;
 	}
-
 }

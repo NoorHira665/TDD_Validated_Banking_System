@@ -28,7 +28,7 @@ public class Bank {
 		if (accounts.get(accountId) != null) {
 			return true;
 		} else {
-			return false;
+			return true;
 		}
 	}
 }

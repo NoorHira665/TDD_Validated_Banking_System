@@ -3,4 +3,9 @@ public class SavingsAccount extends Account {
 		super(apr);
 	}
 
+	@Override
+	public double getMaxDeposit() {
+		return 2500.0;
+	}
+
 }
