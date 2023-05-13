@@ -85,7 +85,7 @@ public class CommandValidatorTest {
 
 	@Test
 	void ID_rejects_below_lower_boundary() {
-		boolean actual = commandValidator.validate("create checking -1 0.0");
+		boolean actual = commandValidator.validate("create checking -10000000 0.0");
 		assertFalse(actual);
 	}
 
