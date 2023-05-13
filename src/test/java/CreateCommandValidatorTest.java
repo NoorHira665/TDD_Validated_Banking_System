@@ -16,7 +16,7 @@ public class CreateCommandValidatorTest {
 
 	@Test
 	void account_type_command_is_valid() {
-		boolean actual = commandValidator.validate("create cd 12345678 0.0");
+		boolean actual = commandValidator.validate("create checking 12345678 0.0");
 		assertTrue(actual);
 	}
 
@@ -91,4 +91,53 @@ public class CreateCommandValidatorTest {
 		boolean actual = commandValidator.validate("create checking 12345678 1a");
 		assertFalse(actual);
 	}
+
+	@Test
+	void cd_account_cannot_be_created_without_starting_balance() {
+		boolean actual = commandValidator.validate("create cd 12345678 1");
+		assertFalse(actual);
+	}
+
+	@Test
+	void cd_account_starting_balance_cannot_be_0() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void cd_account_starting_balance_cannot_be_negative() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 -1");
+		assertFalse(actual);
+	}
+
+	@Test
+	void cd_account_starting_balance_accepts_minimum() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 1000");
+		assertTrue(actual);
+	}
+
+	@Test
+	void cd_account_starting_balance_accepts_maximum() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 10000");
+		assertTrue(actual);
+	}
+
+	@Test
+	void cd_account_starting_balance_rejects_above_upper_boundary() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 10001");
+		assertFalse(actual);
+	}
+
+	@Test
+	void cd_account_starting_balance_rejects_below_lower_boundary() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 999");
+		assertFalse(actual);
+	}
+
+	@Test
+	void cd_account_accepts_floating_point() {
+		boolean actual = commandValidator.validate("create cd 12345678 1 9999.23");
+		assertTrue(actual);
+	}
+
 }

@@ -107,4 +107,5 @@ public class CommandValidatorTest {
 		boolean actual = commandValidator.validate("create checking 12345678 0.0");
 		assertFalse(actual);
 	}
+
 }

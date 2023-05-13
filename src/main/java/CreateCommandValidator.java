@@ -7,9 +7,35 @@ public class CreateCommandValidator extends CommandValidator {
 	boolean validate(String[] inputString) {
 		if (isAccountTypeValid(inputString[1]) && isAccountIDValid(inputString[2])
 				&& isAccountAPRValid(inputString[3])) {
+			if (inputString[1].equalsIgnoreCase("cd")) {
+				return IsCdAccountValid(inputString);
+			}
 			return true;
+		} else {
+			return false;
 		}
-		return false;
+	}
+
+	private boolean IsCdAccountValid(String[] inputString) {
+		if (inputString.length != 5) {
+			return false;
+		} else {
+			return IsAccountStartingBalanceValid(inputString[4]);
+		}
+
+	}
+
+	private boolean IsAccountStartingBalanceValid(String inputBalance) {
+		try {
+			double numBalance = Double.parseDouble(inputBalance);
+			if (numBalance >= 1000 && numBalance <= 10000) {
+				return true;
+			} else {
+				return false;
+			}
+		} catch (NumberFormatException e) {
+			return false;
+		}
 	}
 
 	private boolean isAccountAPRValid(String inputApr) {
