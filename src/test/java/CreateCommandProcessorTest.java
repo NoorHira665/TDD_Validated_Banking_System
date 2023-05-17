@@ -49,7 +49,7 @@ public class CreateCommandProcessorTest {
 	}
 
 	@Test
-	void bank_has_created_accounts() {
+	void bank_contains_created_accounts() {
 		assertTrue(bank.accountExistsByQuickID(ID_TEST));
 		assertTrue(bank.accountExistsByQuickID(ID_TEST_2));
 	}
