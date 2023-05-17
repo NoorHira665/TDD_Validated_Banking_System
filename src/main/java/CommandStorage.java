@@ -8,7 +8,7 @@ public class CommandStorage {
 		invalidCommands.add(command);
 	}
 
-	public boolean invalidCommandPresent(String invalidCommand) {
-		return invalidCommands.contains(invalidCommand);
+	public List<String> returnInvalidCommands() {
+		return invalidCommands;
 	}
 }
