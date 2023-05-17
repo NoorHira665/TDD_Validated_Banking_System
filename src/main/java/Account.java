@@ -26,6 +26,8 @@ public abstract class Account {
 		return apr;
 	}
 
+	public abstract String getAccountType();
+
 	public abstract double getMaxDeposit();
 
 }

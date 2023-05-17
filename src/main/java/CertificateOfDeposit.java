@@ -8,4 +8,9 @@ public class CertificateOfDeposit extends Account {
 	public double getMaxDeposit() {
 		return -1;
 	}
+
+	@Override
+	public String getAccountType() {
+		return "cd";
+	}
 }

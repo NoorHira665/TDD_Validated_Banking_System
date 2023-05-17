@@ -8,4 +8,9 @@ public class SavingsAccount extends Account {
 		return 2500.0;
 	}
 
+	@Override
+	public String getAccountType() {
+		return "savings account";
+	}
+
 }

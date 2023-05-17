@@ -3,6 +3,7 @@ import java.util.Map;
 
 public class Bank {
 	private Map<String, Account> accounts;
+	private String accountID;
 
 	Bank() {
 		accounts = new HashMap<>();
@@ -34,5 +35,14 @@ public class Bank {
 
 	public Account getAccountById(String accountId) {
 		return accounts.get(accountId);
+	}
+
+	public String getAccountID(Account account) {
+		for (Map.Entry<String, Account> entry : accounts.entrySet()) {
+			if (entry.getValue() == account) {
+				return entry.getKey();
+			}
+		}
+		return null;
 	}
 }
