@@ -1,5 +1,5 @@
 public abstract class Account {
-	double balance;
+	protected double balance;
 	private double apr;
 
 	public Account(double apr) {
