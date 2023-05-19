@@ -7,6 +7,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class MasterControlTest {
+	private final String SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND = "create checking 12345678 1.0";
+	private final String SAMPLE_VALID_CREATE_SAVINGS_ACCOUNT_COMMAND = "create savings 12345678 1.0";
+	private final String SAMPLE_VALID_DEPOSIT_COMMAND = "deposit 12345678 100";
+
 	MasterControl masterControl;
 	private List<String> input;
 
@@ -62,11 +66,11 @@ public class MasterControlTest {
 
 	@Test
 	void creating_accounts_with_same_id_invalid() {
-		input.add("create checking 12345678 1.0");
-		input.add("create checking 12345678 1.0");
+		input.add(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND);
+		input.add(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND);
 
 		List<String> actual = masterControl.start(input);
-		assertSingleCommand("create checking 12345678 1.0", actual);
+		assertSingleCommand(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND, actual);
 	}
 
 	@Test
@@ -89,22 +93,22 @@ public class MasterControlTest {
 
 	@Test
 	void cannot_deposit_into_account_that_does_not_exist() {
-		input.add("deposit 12345678 100");
+		input.add(SAMPLE_VALID_DEPOSIT_COMMAND);
 
-		assertSingleCommand("deposit 12345678 100", masterControl.start(input));
+		assertSingleCommand(SAMPLE_VALID_DEPOSIT_COMMAND, masterControl.start(input));
 	}
 
 	@Test
 	void cannot_deposit_into_cd_account() {
 		input.add("create cd 12345678 1 1000");
-		input.add("deposit 12345678 100");
+		input.add(SAMPLE_VALID_DEPOSIT_COMMAND);
 
-		assertSingleCommand("deposit 12345678 100", masterControl.start(input));
+		assertSingleCommand(SAMPLE_VALID_DEPOSIT_COMMAND, masterControl.start(input));
 	}
 
 	@Test
 	void cannot_deposit_more_than_a_thousand_into_checking_accounts() {
-		input.add("create checking 12345678 1.0");
+		input.add(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND);
 		input.add("deposit 12345678 1001");
 
 		assertSingleCommand("deposit 12345678 1001", masterControl.start(input));
@@ -112,9 +116,16 @@ public class MasterControlTest {
 
 	@Test
 	void cannot_deposit_more_than_twenty_five_hundred_dollars_into_savings() {
-		input.add("create savings 12345678 1.0");
+		input.add(SAMPLE_VALID_CREATE_SAVINGS_ACCOUNT_COMMAND);
 		input.add("deposit 12345678 2501");
 
 		assertSingleCommand("deposit 12345678 2501", masterControl.start(input));
 	}
+
+	@Test
+	void cannot_create_an_account_that_is_not_an_eight_digit_number() {
+		input.add("create checking 123456 0.01");
+		assertSingleCommand("create checking 123456 0.01", masterControl.start(input));
+	}
+
 }
