@@ -23,6 +23,18 @@ public class MasterControlTest {
 	}
 
 	@Test
+	void extra_spaces_in_start_of_command_is_invalid() {
+		input.add("  create savings 12345678 0.01");
+		assertSingleCommand("  create savings 12345678 0.01", masterControl.start(input));
+	}
+
+	@Test
+	void extra_spaces_in_middle_of_command_is_invalid() {
+		input.add("create    checking 12345678 0.01");
+		assertSingleCommand("create    checking 12345678 0.01", masterControl.start(input));
+	}
+
+	@Test
 	void typo_in_create_command_is_invalid() {
 		input.add("creat checking 12345678 1.0");
 		List<String> actual = masterControl.start(input);
@@ -57,4 +69,52 @@ public class MasterControlTest {
 		assertSingleCommand("create checking 12345678 1.0", actual);
 	}
 
+	@Test
+	void cannot_open_checking_account_with_typo() {
+		input.add("create chiking 12345678 0.01");
+		assertSingleCommand("create chiking 12345678 0.01", masterControl.start(input));
+	}
+
+	@Test
+	void cannot_open_savings_account_with_typo() {
+		input.add("create savingss 12345678 0.01");
+		assertSingleCommand("create savingss 12345678 0.01", masterControl.start(input));
+	}
+
+	@Test
+	void cannot_open_cd_account_without_balance() {
+		input.add("create cd 12345678 0.01");
+		assertSingleCommand("create cd 12345678 0.01", masterControl.start(input));
+	}
+
+	@Test
+	void cannot_deposit_into_account_that_does_not_exist() {
+		input.add("deposit 12345678 100");
+
+		assertSingleCommand("deposit 12345678 100", masterControl.start(input));
+	}
+
+	@Test
+	void cannot_deposit_into_cd_account() {
+		input.add("create cd 12345678 1 1000");
+		input.add("deposit 12345678 100");
+
+		assertSingleCommand("deposit 12345678 100", masterControl.start(input));
+	}
+
+	@Test
+	void cannot_deposit_more_than_a_thousand_into_checking_accounts() {
+		input.add("create checking 12345678 1.0");
+		input.add("deposit 12345678 1001");
+
+		assertSingleCommand("deposit 12345678 1001", masterControl.start(input));
+	}
+
+	@Test
+	void cannot_deposit_more_than_twenty_five_hundred_dollars_into_savings() {
+		input.add("create savings 12345678 1.0");
+		input.add("deposit 12345678 2501");
+
+		assertSingleCommand("deposit 12345678 2501", masterControl.start(input));
+	}
 }
