@@ -15,15 +15,12 @@ public class CreateCommandProcessor extends CommandProcessor {
 		accountAPR = splitString[3];
 		numAPR = Double.parseDouble(accountAPR);
 		if (accountType.equalsIgnoreCase("checking")) {
-			CheckingAccount checkingAccount = new CheckingAccount(numAPR);
-			bank.addAccount(accountID, checkingAccount);
+			bank.openCheckingAccount(accountID, numAPR);
 		} else if (accountType.equalsIgnoreCase("savings")) {
-			SavingsAccount savingsAccount = new SavingsAccount(numAPR);
-			bank.addAccount(accountID, savingsAccount);
+			bank.openSavingsAccount(accountID, numAPR);
 		} else if (accountType.equalsIgnoreCase("cd")) {
 			numBalance = Double.parseDouble(splitString[4]);
-			CertificateOfDeposit certificateOfDeposit = new CertificateOfDeposit(numAPR, numBalance);
-			bank.addAccount(accountID, certificateOfDeposit);
+			bank.openCDAccount(accountID, numAPR, numBalance);
 		}
 	}
 }

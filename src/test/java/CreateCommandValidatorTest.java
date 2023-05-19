@@ -5,6 +5,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class CreateCommandValidatorTest {
+	private final String ID = "12345678";
+	private final String ID_2 = "87654321";
+	private final double APR = 2.0;
 	CommandValidator commandValidator;
 	Bank bank;
 
@@ -142,8 +145,7 @@ public class CreateCommandValidatorTest {
 
 	@Test
 	void account_ID_is_not_unique() {
-		SavingsAccount savingsAccountTest = new SavingsAccount(2);
-		bank.addAccount("12345678", savingsAccountTest);
+		bank.openCheckingAccount(ID, APR);
 		boolean actual = commandValidator.validate("create savings 12345678 1");
 		assertFalse(actual);
 	}

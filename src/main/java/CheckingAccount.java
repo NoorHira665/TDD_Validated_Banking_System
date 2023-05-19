@@ -1,11 +1,15 @@
 public class CheckingAccount extends Account {
-	public CheckingAccount(double apr) {
-		super(apr);
+	public CheckingAccount(String ID, double apr) {
+		super(ID, apr);
 	}
 
 	@Override
-	public double getMaxDeposit() {
-		return 1000;
+	public boolean isDepositAmountValid(double amount) {
+		if (amount >= 0 && amount <= 1000.0) {
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 	@Override

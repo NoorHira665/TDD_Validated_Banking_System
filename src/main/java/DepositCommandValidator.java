@@ -22,11 +22,7 @@ public class DepositCommandValidator extends CommandValidator {
 			String depositAmount = inputString[2];
 			String accountID = inputString[1];
 			double numDeposit = Double.parseDouble(depositAmount);
-			if (numDeposit >= MIN_DEPOSIT && numDeposit <= bank.getAccountById(accountID).getMaxDeposit()) {
-				return true;
-			} else {
-				return false;
-			}
+			return bank.getAccountById(accountID).isDepositAmountValid(numDeposit);
 		} catch (NumberFormatException e) {
 			return false;
 		}

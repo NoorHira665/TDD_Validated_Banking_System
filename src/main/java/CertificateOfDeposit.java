@@ -1,12 +1,12 @@
 public class CertificateOfDeposit extends Account {
-	public CertificateOfDeposit(double apr, double balance) {
-		super(apr);
+	public CertificateOfDeposit(String ID, double apr, double balance) {
+		super(ID, apr);
 		this.balance = balance;
 	}
 
 	@Override
-	public double getMaxDeposit() {
-		return -1;
+	public boolean isDepositAmountValid(double amount) {
+		return false;
 	}
 
 	@Override

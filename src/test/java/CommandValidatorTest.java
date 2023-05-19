@@ -5,6 +5,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class CommandValidatorTest {
+	private final String ID = "12345678";
+	private final double APR = 0.1;
 	CommandValidator commandValidator;
 	SavingsAccount savingsAccountTest;
 	Bank bank;
@@ -13,7 +15,7 @@ public class CommandValidatorTest {
 	void setUp() {
 		bank = new Bank();
 		commandValidator = new CommandValidator(bank);
-		savingsAccountTest = new SavingsAccount(0.1);
+		savingsAccountTest = new SavingsAccount(ID, APR);
 
 	}
 

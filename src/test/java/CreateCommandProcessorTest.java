@@ -33,7 +33,7 @@ public class CreateCommandProcessorTest {
 	@Test
 	void created_account_has_supplied_ID() {
 		String actualID = ID_TEST;
-		assertEquals(actualID, bank.getAccountID(bank.getAccounts().get(ID_TEST)));
+		assertEquals(actualID, bank.getAccounts().get(ID_TEST).getID());
 	}
 
 	@Test

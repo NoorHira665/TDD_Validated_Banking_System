@@ -8,7 +8,7 @@ public class CertificateOfDepositTest {
 
 	@BeforeEach
 	public void setUp() {
-		certificateOfDeposit = new CertificateOfDeposit(AccountTest.APR, AccountTest.TEST_BALANCE);
+		certificateOfDeposit = new CertificateOfDeposit(AccountTest.ID, AccountTest.APR, AccountTest.TEST_BALANCE);
 	}
 
 	@Test
@@ -16,12 +16,6 @@ public class CertificateOfDepositTest {
 		double actual = certificateOfDeposit.getBalance();
 		assertEquals(AccountTest.TEST_BALANCE, actual);
 
-	}
-
-	@Test
-	public void get_max_deposit() {
-		double actual = -1;
-		assertEquals(certificateOfDeposit.getMaxDeposit(), actual);
 	}
 
 }

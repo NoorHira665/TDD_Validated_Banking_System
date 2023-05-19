@@ -1,10 +1,12 @@
 public abstract class Account {
 	protected double balance;
+	protected String id;
 	private double apr;
 
-	public Account(double apr) {
+	public Account(String ID, double apr) {
 		this.apr = apr;
 		this.balance = 0;
+		this.id = ID;
 	}
 
 	public double getBalance() {
@@ -28,6 +30,9 @@ public abstract class Account {
 
 	public abstract String getAccountType();
 
-	public abstract double getMaxDeposit();
+	public abstract boolean isDepositAmountValid(double amount);
 
+	public String getID() {
+		return id;
+	}
 }

@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class AccountTest {
+	public static final String ID = "12345678";
 	public static final double APR = 1.2;
 	public static final double TEST_BALANCE = 500;
 	public static final double TEST_WITHDRAWAL = 100;
@@ -11,7 +12,7 @@ public class AccountTest {
 
 	@BeforeEach
 	public void setUp() {
-		checkingAccount = new CheckingAccount(APR);
+		checkingAccount = new CheckingAccount(ID, APR);
 	}
 
 	@Test

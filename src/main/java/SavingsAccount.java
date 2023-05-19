@@ -1,11 +1,15 @@
 public class SavingsAccount extends Account {
-	public SavingsAccount(double apr) {
-		super(apr);
+	public SavingsAccount(String ID, double apr) {
+		super(ID, apr);
 	}
 
 	@Override
-	public double getMaxDeposit() {
-		return 2500.0;
+	public boolean isDepositAmountValid(double amount) {
+		if (amount >= 0 && amount <= 2500.0) {
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 	@Override

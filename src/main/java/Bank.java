@@ -13,8 +13,22 @@ public class Bank {
 		return accounts;
 	}
 
-	public void addAccount(String accountId, Account account) {
-		accounts.put(accountId, account);
+	// public void addAccount(String accountId, Account account) {
+	// accounts.put(accountId, account);
+	// }
+	void openCheckingAccount(String id, double apr) {
+		CheckingAccount account = new CheckingAccount(id, apr);
+		accounts.put(id, account);
+	}
+
+	void openSavingsAccount(String id, double apr) {
+		SavingsAccount account = new SavingsAccount(id, apr);
+		accounts.put(id, account);
+	}
+
+	void openCDAccount(String id, double apr, double balance) {
+		CertificateOfDeposit account = new CertificateOfDeposit(id, apr, balance);
+		accounts.put(id, account);
 	}
 
 	public void addMoneyThroughBank(String accountId, double amount) {
@@ -37,12 +51,4 @@ public class Bank {
 		return accounts.get(accountId);
 	}
 
-	public String getAccountID(Account account) {
-		for (Map.Entry<String, Account> entry : accounts.entrySet()) {
-			if (entry.getValue() == account) {
-				return entry.getKey();
-			}
-		}
-		return null;
-	}
 }
