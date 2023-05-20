@@ -26,26 +26,22 @@ public class CreateCommandProcessorTest {
 
 	@Test
 	void created_account_has_supplied_APR() {
-		Double actualAPR = APR_TEST;
-		assertEquals(actualAPR, bank.getAccounts().get(ID_TEST).getApr());
+		assertEquals(APR_TEST, bank.getAccounts().get(ID_TEST).getApr());
 	}
 
 	@Test
 	void created_account_has_supplied_ID() {
-		String actualID = ID_TEST;
-		assertEquals(actualID, bank.getAccounts().get(ID_TEST).getID());
+		assertEquals(ID_TEST, bank.getAccounts().get(ID_TEST).getID());
 	}
 
 	@Test
 	void created_account_has_correct_account_type() {
-		String actualAccountType = ACCOUNT_TYPE_TEST;
-		assertEquals(actualAccountType, bank.getAccounts().get(ID_TEST).getAccountType());
+		assertEquals(ACCOUNT_TYPE_TEST, bank.getAccounts().get(ID_TEST).getAccountType());
 	}
 
 	@Test
 	void created_cd_account_has_correct_balance() {
-		Double actualBalance = STARTING_BALANCE_TEST;
-		assertEquals(actualBalance, bank.getAccounts().get(ID_TEST_2).getBalance());
+		assertEquals(STARTING_BALANCE_TEST, bank.getAccounts().get(ID_TEST_2).getBalance());
 	}
 
 	@Test

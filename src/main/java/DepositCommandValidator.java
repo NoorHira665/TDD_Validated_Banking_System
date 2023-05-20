@@ -1,6 +1,5 @@
 public class DepositCommandValidator extends CommandValidator {
 
-	private final double MIN_DEPOSIT = 0;
 	private final double DEPOSIT_STRING_LENGTH = 3;
 
 	public DepositCommandValidator(Bank bank) {

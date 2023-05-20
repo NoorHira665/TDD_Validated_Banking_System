@@ -8,8 +8,6 @@ public class DepositCommandProcessorTest {
 	private final double CD_ACCOUNT_STARTING_BALANCE = 500;
 	private final String ID_TEST = "12345678";
 	private final String ID_TEST_2 = "87654321";
-	private final Double APR_TEST = 1.0;
-	private final String ACCOUNT_TYPE_TEST = "checking account";
 
 	private CommandProcessor commandProcessor;
 	private Bank bank;

@@ -13,9 +13,6 @@ public class Bank {
 		return accounts;
 	}
 
-	// public void addAccount(String accountId, Account account) {
-	// accounts.put(accountId, account);
-	// }
 	void openCheckingAccount(String id, double apr) {
 		CheckingAccount account = new CheckingAccount(id, apr);
 		accounts.put(id, account);
