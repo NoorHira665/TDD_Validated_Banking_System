@@ -3,7 +3,6 @@ import java.util.Map;
 
 public class Bank {
 	private Map<String, Account> accounts;
-	private String accountID;
 
 	Bank() {
 		accounts = new HashMap<>();
@@ -13,17 +12,17 @@ public class Bank {
 		return accounts;
 	}
 
-	void openCheckingAccount(String id, double apr) {
+	public void openCheckingAccount(String id, double apr) {
 		CheckingAccount account = new CheckingAccount(id, apr);
 		accounts.put(id, account);
 	}
 
-	void openSavingsAccount(String id, double apr) {
+	public void openSavingsAccount(String id, double apr) {
 		SavingsAccount account = new SavingsAccount(id, apr);
 		accounts.put(id, account);
 	}
 
-	void openCDAccount(String id, double apr, double balance) {
+	public void openCDAccount(String id, double apr, double balance) {
 		CertificateOfDeposit account = new CertificateOfDeposit(id, apr, balance);
 		accounts.put(id, account);
 	}

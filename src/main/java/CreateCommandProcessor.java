@@ -1,9 +1,9 @@
 public class CreateCommandProcessor extends CommandProcessor {
-	String accountType;
-	String accountID;
-	String accountAPR;
-	double numAPR;
-	double numBalance;
+	private String accountType;
+	private String accountID;
+	private String accountAPR;
+	private double numAPR;
+	private double numBalance;
 
 	public CreateCommandProcessor(Bank bank) {
 		super(bank);

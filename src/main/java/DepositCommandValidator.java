@@ -7,7 +7,7 @@ public class DepositCommandValidator extends CommandValidator {
 
 	}
 
-	boolean validate(String[] inputString) {
+	public boolean validate(String[] inputString) {
 		if (inputStringHasEnoughComponents(inputString) && isAccountIDValid(inputString[1])
 				&& bank.accountExistsByQuickID(inputString[1]) && IsDepositAmountValid(inputString)) {
 			return true;

@@ -10,7 +10,7 @@ public class CreateCommandValidator extends CommandValidator {
 		super(bank);
 	}
 
-	boolean validate(String[] inputString) {
+	public boolean validate(String[] inputString) {
 		if (inputStringHasEnoughComponents(inputString) && isAccountTypeValid(inputString[1])
 				&& isAccountIDValid(inputString[2]) && isAccountAPRValid(inputString[3])) {
 			if (inputString[1].equalsIgnoreCase("cd")) {
