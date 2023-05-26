@@ -1,11 +1,13 @@
-public class SavingsAccount extends Account {
-	public SavingsAccount(String ID, double apr) {
+package banking;
+
+public class CheckingAccount extends Account {
+	public CheckingAccount(String ID, double apr) {
 		super(ID, apr);
 	}
 
 	@Override
 	public boolean isDepositAmountValid(double amount) {
-		if (amount >= 0 && amount <= 2500.0) {
+		if (amount >= 0 && amount <= 1000.0) {
 			return true;
 		} else {
 			return false;
@@ -14,7 +16,6 @@ public class SavingsAccount extends Account {
 
 	@Override
 	public String getAccountType() {
-		return "savings account";
+		return "checking account";
 	}
-
 }

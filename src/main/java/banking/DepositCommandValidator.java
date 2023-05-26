@@ -1,3 +1,5 @@
+package banking;
+
 public class DepositCommandValidator extends CommandValidator {
 
 	private final double DEPOSIT_STRING_LENGTH = 3;

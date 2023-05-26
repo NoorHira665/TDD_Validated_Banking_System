@@ -1,3 +1,5 @@
+package banking;
+
 public class CertificateOfDeposit extends Account {
 	public CertificateOfDeposit(String ID, double apr, double balance) {
 		super(ID, apr);

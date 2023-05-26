@@ -1,3 +1,5 @@
+package banking;
+
 public class CreateCommandProcessor extends CommandProcessor {
 	private String accountType;
 	private String accountID;
