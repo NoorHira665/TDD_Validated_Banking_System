@@ -15,6 +15,15 @@ public class CheckingAccount extends Account {
 	}
 
 	@Override
+	public boolean isWithdrawalAmountValid(double amount) {
+		if (amount >= 0 && amount <= 400.0) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	@Override
 	public String getAccountType() {
 		return "checking account";
 	}

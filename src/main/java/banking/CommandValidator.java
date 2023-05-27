@@ -31,6 +31,10 @@ public class CommandValidator {
 		} else if (actionCommand.equalsIgnoreCase("deposit")) {
 			DepositCommandValidator depositCommandValidator = new DepositCommandValidator(bank);
 			return depositCommandValidator.validate(inputSplit);
+		} else if (actionCommand.equalsIgnoreCase("withdraw")) {
+			WithdrawCommandValidator withdrawCommandValidator = new WithdrawCommandValidator(bank);
+			return withdrawCommandValidator.validate(inputSplit);
+
 		} else {
 			return false;
 		}

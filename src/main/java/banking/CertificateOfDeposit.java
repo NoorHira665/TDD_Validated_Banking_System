@@ -12,6 +12,11 @@ public class CertificateOfDeposit extends Account {
 	}
 
 	@Override
+	public boolean isWithdrawalAmountValid(double amount) {
+		return false;
+	}
+
+	@Override
 	public String getAccountType() {
 		return "cd";
 	}

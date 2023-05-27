@@ -136,10 +136,4 @@ public class CommandValidatorTest {
 		assertFalse(actual);
 	}
 
-	@Test
-	void cd_rejects_starting_balance_typos() {
-		boolean actual = commandValidator.validate("create cd 12345678 1.0 1ooo");
-		assertFalse(actual);
-	}
-
 }

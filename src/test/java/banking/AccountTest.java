@@ -71,5 +71,4 @@ public class AccountTest {
 		assertEquals(APR, actual);
 
 	}
-
 }
