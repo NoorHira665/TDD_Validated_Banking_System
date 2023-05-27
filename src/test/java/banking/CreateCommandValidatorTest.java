@@ -99,13 +99,13 @@ public class CreateCommandValidatorTest {
 
 	@Test
 	void cd_account_starting_balance_does_not_accept_non_digits() {
-		boolean actual = commandValidator.validate("create cd 12345678 one-hundred");
+		boolean actual = commandValidator.validate("create cd 12345678 1 one-hundred");
 		assertFalse(actual);
 	}
 
 	@Test
 	void cd_account_starting_balance_does_not_accept_typos() {
-		boolean actual = commandValidator.validate("create cd 12345678 1OO");
+		boolean actual = commandValidator.validate("create cd 12345678 1 1oo");
 		assertFalse(actual);
 	}
 
