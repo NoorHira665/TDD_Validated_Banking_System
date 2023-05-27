@@ -72,7 +72,7 @@ public class DepositCommandValidatorTest {
 	}
 
 	@Test
-	void deposit_amount_cant_be_negative() {
+	void deposit_amount_cant_be_negative_for_checking() {
 		boolean actual = commandValidator.validate("deposit 12345678 -1");
 		assertFalse(actual);
 	}
@@ -92,6 +92,24 @@ public class DepositCommandValidatorTest {
 	@Test
 	void deposit_amount_accepts_below_max_value_for_savings() {
 		boolean actual = commandValidator.validate("deposit 11111111 2499");
+		assertTrue(actual);
+	}
+
+	@Test
+	void deposit_amount_cant_be_negative_for_savings() {
+		boolean actual = commandValidator.validate("deposit 11111111 -1");
+		assertFalse(actual);
+	}
+
+	@Test
+	void deposit_amount_accepts_min_value_for_savings() {
+		boolean actual = commandValidator.validate("deposit 11111111 0");
+		assertTrue(actual);
+	}
+
+	@Test
+	void deposit_amount_accepts_above_min_value_for_savings() {
+		boolean actual = commandValidator.validate("deposit 11111111 1");
 		assertTrue(actual);
 	}
 
@@ -120,7 +138,7 @@ public class DepositCommandValidatorTest {
 	}
 
 	@Test
-	void deposit_amount_can_be_zero() {
+	void deposit_amount_can_be_zero_for_checking() {
 		boolean actual = commandValidator.validate("deposit 12345678 0");
 		assertTrue(actual);
 	}

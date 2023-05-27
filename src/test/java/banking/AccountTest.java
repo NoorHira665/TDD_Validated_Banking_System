@@ -43,6 +43,14 @@ public class AccountTest {
 	@Test
 	public void withdrawing_more_than_balance_returns_zero() {
 		checkingAccount.depositMoney(TEST_BALANCE);
+		checkingAccount.withdrawMoney(TEST_WITHDRAWAL + 400);
+		double actual = checkingAccount.getBalance();
+		assertEquals(0, actual);
+	}
+
+	@Test
+	public void withdrawing_equal_to_balance_returns_zero() {
+		checkingAccount.depositMoney(TEST_BALANCE);
 		checkingAccount.withdrawMoney(TEST_WITHDRAWAL + 500);
 		double actual = checkingAccount.getBalance();
 		assertEquals(0, actual);

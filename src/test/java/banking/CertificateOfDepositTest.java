@@ -20,4 +20,10 @@ public class CertificateOfDepositTest {
 
 	}
 
+	@Test
+	public void return_type_of_savings_account_is_valid() {
+		String actual = "cd";
+		assertEquals(actual, certificateOfDeposit.getAccountType());
+	}
+
 }
