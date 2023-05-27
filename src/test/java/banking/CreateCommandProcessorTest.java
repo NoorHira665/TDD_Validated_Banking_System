@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 public class CreateCommandProcessorTest {
 	private static final double STARTING_BALANCE_TEST = 500;
+	private final String ACCOUNT_TYPE_TEST_3 = "savings account";
 	private final String ACCOUNT_TYPE_TEST_2 = "cd";
 	private final String ID_TEST = "12345678";
 	private final String ID_TEST_2 = "87654321";
@@ -57,7 +58,7 @@ public class CreateCommandProcessorTest {
 
 	@Test
 	void created_checking_account_has_correct_account_type() {
-		assertEquals(ACCOUNT_TYPE_TEST_2, bank.getAccounts().get(ID_TEST_2).getAccountType());
+		assertEquals(ACCOUNT_TYPE_TEST, bank.getAccounts().get(ID_TEST).getAccountType());
 	}
 
 	@Test
@@ -67,7 +68,12 @@ public class CreateCommandProcessorTest {
 
 	@Test
 	void created_cd_account_has_correct_account_type() {
-		assertEquals(STARTING_BALANCE_TEST, bank.getAccounts().get(ID_TEST_2).getBalance());
+		assertEquals(ACCOUNT_TYPE_TEST_2, bank.getAccounts().get(ID_TEST_2).getAccountType());
+	}
+
+	@Test
+	void created_savings_account_has_correct_account_type() {
+		assertEquals(ACCOUNT_TYPE_TEST_3, bank.getAccounts().get(ID_TEST_3).getAccountType());
 	}
 
 	@Test
