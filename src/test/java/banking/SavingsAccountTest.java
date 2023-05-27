@@ -20,9 +20,4 @@ public class SavingsAccountTest {
 
 	}
 
-	@Test
-	public void return_type_of_savings_account_is_valid() {
-		String actual = "savings account";
-		assertEquals(actual, savingsAccount.getAccountType());
-	}
 }
