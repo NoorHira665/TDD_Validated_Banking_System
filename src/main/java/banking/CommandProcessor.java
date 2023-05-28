@@ -24,6 +24,9 @@ public class CommandProcessor {
 		} else if (commandType.equalsIgnoreCase("transfer")) {
 			TransferCommandProcessor transferCommandProcessor = new TransferCommandProcessor(bank);
 			transferCommandProcessor.execute(splitString);
+		} else if (commandType.equalsIgnoreCase("pass")) {
+			PassTimeCommandProcessor passTimeCommandProcessor = new PassTimeCommandProcessor(bank);
+			passTimeCommandProcessor.execute(splitString);
 		}
 	}
 }

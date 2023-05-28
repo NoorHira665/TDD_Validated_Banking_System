@@ -20,4 +20,11 @@ public class CertificateOfDeposit extends Account {
 	public String getAccountType() {
 		return "cd";
 	}
+
+	@Override
+	public void calculateAPR() {
+		for (int counter = 0; counter < 4; counter++) {
+			super.calculateAPR();
+		}
+	}
 }

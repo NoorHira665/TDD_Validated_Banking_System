@@ -1,6 +1,8 @@
 package banking;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Bank {
@@ -57,5 +59,25 @@ public class Bank {
 			addMoneyThroughBank(accountID2, amount);
 			withdrawMoneyThroughBank(accountID, amount);
 		}
+	}
+
+	public void passTime(int months) {
+		List<String> accountsToRemove = new ArrayList<>();
+
+		for (int counter = 0; counter < months; counter++) {
+			for (String accountId : accounts.keySet()) {
+				Account account = accounts.get(accountId);
+				if (account.balance == 0) {
+					accountsToRemove.add(accountId);
+				} else if (account.balance < 100) {
+					withdrawMoneyThroughBank(accountId, 25);
+				}
+				account.calculateAPR();
+			}
+		}
+		for (String accountID : accountsToRemove) {
+			accounts.remove(accountID);
+		}
+
 	}
 }
