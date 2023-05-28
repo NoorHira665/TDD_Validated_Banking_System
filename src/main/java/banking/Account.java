@@ -47,6 +47,7 @@ public abstract class Account {
 	 * weekCounter < 4; weekCounter++) { balance += ((apr / 100) / 12) * balance; }
 	 * } else { balance += ((apr / 100) / 12) * balance; } }
 	 */
+
 	public void calculateAPR() {
 		balance += ((apr / 100) / 12) * balance;
 	}
