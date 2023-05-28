@@ -21,6 +21,9 @@ public class CommandProcessor {
 		} else if (commandType.equalsIgnoreCase("withdraw")) {
 			WithdrawCommandProcessor withdrawCommandProcessor = new WithdrawCommandProcessor(bank);
 			withdrawCommandProcessor.execute(splitString);
+		} else if (commandType.equalsIgnoreCase("transfer")) {
+			TransferCommandProcessor transferCommandProcessor = new TransferCommandProcessor(bank);
+			transferCommandProcessor.execute(splitString);
 		}
 	}
 }
