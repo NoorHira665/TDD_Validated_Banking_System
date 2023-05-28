@@ -37,6 +37,9 @@ public class CommandValidator {
 		} else if (actionCommand.equalsIgnoreCase("transfer")) {
 			TransferCommandValidator transferCommandValidator = new TransferCommandValidator(bank);
 			return transferCommandValidator.validate(inputSplit);
+		} else if (actionCommand.equalsIgnoreCase("pass")) {
+			PassTimeCommandValidator passTimeCommandValidator = new PassTimeCommandValidator(bank);
+			return passTimeCommandValidator.validate(inputSplit);
 		} else {
 			return false;
 		}
