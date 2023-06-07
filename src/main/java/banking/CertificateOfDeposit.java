@@ -13,6 +13,9 @@ public class CertificateOfDeposit extends Account {
 
 	@Override
 	public boolean isWithdrawalAmountValid(double amount) {
+		if (amount >= super.getBalance()) {
+			return true;
+		}
 		return false;
 	}
 
@@ -30,6 +33,9 @@ public class CertificateOfDeposit extends Account {
 
 	@Override
 	public boolean isWithdrawalTimeValid() {
-		return true;
+		if (super.getAge() >= 12) {
+			return true;
+		}
+		return false;
 	}
 }

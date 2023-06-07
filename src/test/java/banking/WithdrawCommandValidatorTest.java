@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class WithdrawCommandValidatorTest {
+	private final String ID_3 = "22222222";
 	private final String ID = "12345678";
 	private final String ID_2 = "11111111";
 	private final double APR = 2;
@@ -20,6 +21,7 @@ public class WithdrawCommandValidatorTest {
 		commandValidator = new CommandValidator(bank);
 		bank.openCheckingAccount(ID, APR);
 		bank.openSavingsAccount(ID_2, APR);
+		bank.openCDAccount(ID_3, APR, BALANCE);
 
 	}
 
@@ -144,13 +146,6 @@ public class WithdrawCommandValidatorTest {
 	}
 
 	@Test
-	void cd_cannot_withdraw() {
-		bank.openCDAccount(ID, APR, BALANCE);
-		boolean actual = commandValidator.validate("withdraw 87654321 10");
-		assertFalse(actual);
-	}
-
-	@Test
 	void cant_withdraw_without_adding_account_in_bank() {
 		boolean actual = commandValidator.validate("deposit 22222222 100");
 		assertFalse(actual);
@@ -172,4 +167,43 @@ public class WithdrawCommandValidatorTest {
 		boolean actual = commandValidator.validate("withdraw 11111111 200");
 		assertTrue(actual);
 	}
+
+	@Test
+	void CD_withdrawal_invalid_if_age_below_12_months() {
+		boolean actual = commandValidator.validate("withdraw 22222222 1000");
+		assertFalse(actual);
+	}
+
+	@Test
+	void CD_withdrawal_valid_if_age_above_12_months() {
+		bank.passTime(12);
+		boolean actual = commandValidator.validate("withdraw 22222222 2000");
+		assertTrue(actual);
+	}
+
+	@Test
+	void CD_can_withdraw_equal_to_balance() {
+		bank.passTime(12);
+		double balance = bank.getAccountById(ID_3).getBalance();
+		String strBalance = Double.toString(balance);
+		boolean actual = commandValidator.validate("withdraw 22222222 " + strBalance);
+		assertTrue(actual);
+	}
+
+	@Test
+	void CD_can_withdraw_more_than_balance() {
+		bank.passTime(12);
+		double balance = bank.getAccountById(ID_3).getBalance() + 10;
+		String strBalance = Double.toString(balance);
+		boolean actual = commandValidator.validate("withdraw 22222222 " + strBalance);
+		assertTrue(actual);
+	}
+
+	@Test
+	void CD_cannot_withdraw_less_than_balance() {
+		bank.passTime(12);
+		boolean actual = commandValidator.validate("withdraw 22222222 100");
+		assertFalse(actual);
+	}
+
 }
