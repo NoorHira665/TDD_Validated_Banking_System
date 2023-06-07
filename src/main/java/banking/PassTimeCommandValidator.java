@@ -21,7 +21,7 @@ public class PassTimeCommandValidator extends CommandValidator {
 		try {
 			String passTime = inputString[1];
 			int numPassTime = Integer.parseInt(passTime);
-			if (numPassTime >= 0 && numPassTime <= 60) {
+			if (numPassTime > 0 && numPassTime <= 60) {
 				return true;
 			} else {
 				return false;

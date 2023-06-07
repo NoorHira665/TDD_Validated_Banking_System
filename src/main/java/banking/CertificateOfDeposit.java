@@ -21,7 +21,7 @@ public class CertificateOfDeposit extends Account {
 
 	@Override
 	public String getAccountType() {
-		return "cd";
+		return "Cd";
 	}
 
 	@Override

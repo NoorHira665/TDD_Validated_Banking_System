@@ -90,9 +90,9 @@ public class PassTimeCommandValidatorTest {
 	}
 
 	@Test
-	void pass_time_can_be_min_value() {
+	void pass_time_cant_be_zero() {
 		boolean actual = commandValidator.validate("pass 0");
-		assertTrue(actual);
+		assertFalse(actual);
 	}
 
 	@Test
@@ -100,4 +100,11 @@ public class PassTimeCommandValidatorTest {
 		boolean actual = commandValidator.validate("pass 1");
 		assertTrue(actual);
 	}
+
+	@Test
+	void pass_time_has_to_be_int() {
+		boolean actual = commandValidator.validate("pass 3.4");
+		assertFalse(actual);
+	}
+
 }

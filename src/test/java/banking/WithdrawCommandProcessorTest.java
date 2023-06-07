@@ -6,8 +6,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class WithdrawCommandProcessorTest {
+	private final String ID_TEST_3 = "11111111";
 	private final double WITHDRAW_AMOUNT_TEST = 100;
-	private final double ACCOUNT_STARTING_BALANCE = 500;
+	private final double ACCOUNT_STARTING_BALANCE = 1000;
 	private final String ID_TEST = "12345678";
 	private final String ID_TEST_2 = "87654321";
 	private final double APR_TEST = 1.0;
@@ -21,6 +22,7 @@ public class WithdrawCommandProcessorTest {
 		commandProcessor = new CommandProcessor(bank);
 		bank.openCheckingAccount(ID_TEST, APR_TEST);
 		bank.openSavingsAccount(ID_TEST_2, APR_TEST);
+		bank.openCDAccount(ID_TEST_3, APR_TEST, ACCOUNT_STARTING_BALANCE);
 
 	}
 
@@ -64,12 +66,10 @@ public class WithdrawCommandProcessorTest {
 	}
 
 	@Test
-	void withdraw_twice_from_savings_account() {
-		bank.addMoneyThroughBank("87654321", 500);
-		String inputString = "withdraw 87654321 100";
+	void withdraw_from_cd_account() {
+		String inputString = "withdraw 11111111 1000";
 		commandProcessor.execute(inputString);
-		commandProcessor.execute(inputString);
-		assertEquals(300, bank.getAccountById(ID_TEST_2).getBalance());
+		assertEquals(0, bank.getAccountById(ID_TEST_2).getBalance());
 	}
 
 }

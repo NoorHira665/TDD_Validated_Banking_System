@@ -8,13 +8,13 @@ import org.junit.jupiter.api.Test;
 
 public class CreateCommandProcessorTest {
 	private static final double STARTING_BALANCE_TEST = 500;
-	private final String ACCOUNT_TYPE_TEST_3 = "savings account";
-	private final String ACCOUNT_TYPE_TEST_2 = "cd";
+	private final String ACCOUNT_TYPE_TEST_3 = "Savings";
+	private final String ACCOUNT_TYPE_TEST_2 = "Cd";
 	private final String ID_TEST = "12345678";
 	private final String ID_TEST_2 = "87654321";
 	private final String ID_TEST_3 = "11111111";
 	private final Double APR_TEST = 1.0;
-	private final String ACCOUNT_TYPE_TEST = "checking account";
+	private final String ACCOUNT_TYPE_TEST = "Checking";
 
 	private CommandProcessor commandProcessor;
 	private Bank bank;

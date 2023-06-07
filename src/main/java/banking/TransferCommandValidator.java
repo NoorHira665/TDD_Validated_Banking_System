@@ -38,10 +38,10 @@ public class TransferCommandValidator extends CommandValidator {
 	}
 
 	private boolean AreTransferAccountTypesValid(String[] inputString) {
-		if ((bank.getAccountById(inputString[1]).getAccountType() == "checking account"
-				|| bank.getAccountById(inputString[1]).getAccountType() == "savings account")
-				&& (bank.getAccountById(inputString[2]).getAccountType() == "checking account"
-						|| bank.getAccountById(inputString[2]).getAccountType() == "savings account")) {
+		if ((bank.getAccountById(inputString[1]).getAccountType() == "Checking"
+				|| bank.getAccountById(inputString[1]).getAccountType() == "Savings")
+				&& (bank.getAccountById(inputString[2]).getAccountType() == "Checking"
+						|| bank.getAccountById(inputString[2]).getAccountType() == "Savings")) {
 			return true;
 		} else {
 			return false;

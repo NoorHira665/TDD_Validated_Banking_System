@@ -18,11 +18,12 @@ public class MasterControl {
 		for (String command : input) {
 			if (commandValidator.validate(command)) {
 				commandProcessor.execute(command);
+				commandStorage.addValidCommand(command);
 			} else {
 				commandStorage.addInvalidCommand(command);
 			}
 		}
-		return commandStorage.returnInvalidCommands();
+		return commandStorage.getOutput();
 	}
 
 }

@@ -7,9 +7,11 @@ import java.util.Map;
 
 public class Bank {
 	private Map<String, Account> accounts;
+	private ArrayList<String> accountOrder;
 
 	Bank() {
 		accounts = new HashMap<>();
+		accountOrder = new ArrayList<>();
 	}
 
 	public Map<String, Account> getAccounts() {
@@ -19,16 +21,19 @@ public class Bank {
 	public void openCheckingAccount(String id, double apr) {
 		CheckingAccount account = new CheckingAccount(id, apr);
 		accounts.put(id, account);
+		accountOrder.add(id);
 	}
 
 	public void openSavingsAccount(String id, double apr) {
 		SavingsAccount account = new SavingsAccount(id, apr);
 		accounts.put(id, account);
+		accountOrder.add(id);
 	}
 
 	public void openCDAccount(String id, double apr, double balance) {
 		CertificateOfDeposit account = new CertificateOfDeposit(id, apr, balance);
 		accounts.put(id, account);
+		accountOrder.add(id);
 	}
 
 	public void addMoneyThroughBank(String accountId, double amount) {
@@ -38,7 +43,7 @@ public class Bank {
 	public void withdrawMoneyThroughBank(String accountId, double amount) {
 		Account account = (Account) accounts.get(accountId);
 		account.withdrawMoney(amount);
-		if (account.getAccountType() == "savings account") {
+		if (account.getAccountType() == "Savings") {
 			SavingsAccount savingsAccount = (SavingsAccount) account;
 			savingsAccount.changeWithdrawalStatus();
 
@@ -85,7 +90,12 @@ public class Bank {
 		}
 		for (String accountID : accountsToRemove) {
 			accounts.remove(accountID);
+			accountOrder.remove(accountID);
 		}
 
+	}
+
+	List<String> getAccountOrder() {
+		return accountOrder;
 	}
 }

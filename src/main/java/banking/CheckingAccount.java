@@ -25,7 +25,7 @@ public class CheckingAccount extends Account {
 
 	@Override
 	public String getAccountType() {
-		return "checking account";
+		return "Checking";
 	}
 
 	@Override
