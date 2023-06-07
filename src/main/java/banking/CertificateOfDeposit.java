@@ -27,4 +27,9 @@ public class CertificateOfDeposit extends Account {
 			super.calculateAPR();
 		}
 	}
+
+	@Override
+	public boolean isWithdrawalTimeValid() {
+		return true;
+	}
 }

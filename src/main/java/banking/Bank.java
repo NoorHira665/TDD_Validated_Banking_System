@@ -36,7 +36,13 @@ public class Bank {
 	}
 
 	public void withdrawMoneyThroughBank(String accountId, double amount) {
-		accounts.get(accountId).withdrawMoney(amount);
+		Account account = (Account) accounts.get(accountId);
+		account.withdrawMoney(amount);
+		if (account.getAccountType() == "savings account") {
+			SavingsAccount savingsAccount = (SavingsAccount) account;
+			savingsAccount.changeWithdrawalStatus();
+
+		}
 	}
 
 	public boolean accountExistsByQuickID(String accountId) {
@@ -54,10 +60,11 @@ public class Bank {
 	public void transferMoneyThroughBank(String accountID, String accountID2, double amount) {
 		if (amount >= getAccountById(accountID).getBalance()) {
 			addMoneyThroughBank(accountID2, getAccountById(accountID).getBalance());
-			withdrawMoneyThroughBank(accountID, getAccountById(accountID).getBalance());
+			// withdrawMoneyThroughBank(accountID, getAccountById(accountID).getBalance());
+			getAccountById(accountID).withdrawMoney(getAccountById(accountID).getBalance());
 		} else {
 			addMoneyThroughBank(accountID2, amount);
-			withdrawMoneyThroughBank(accountID, amount);
+			getAccountById(accountID).withdrawMoney(amount);
 		}
 	}
 
@@ -73,6 +80,7 @@ public class Bank {
 					withdrawMoneyThroughBank(accountId, 25);
 				}
 				account.calculateAPR();
+				account.increaseAge(1);
 			}
 		}
 		for (String accountID : accountsToRemove) {

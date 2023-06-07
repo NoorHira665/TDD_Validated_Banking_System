@@ -27,4 +27,9 @@ public class CheckingAccount extends Account {
 	public String getAccountType() {
 		return "checking account";
 	}
+
+	@Override
+	public boolean isWithdrawalTimeValid() {
+		return true;
+	}
 }

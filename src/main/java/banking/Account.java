@@ -51,4 +51,15 @@ public abstract class Account {
 	public void calculateAPR() {
 		balance += ((apr / 100) / 12) * balance;
 	}
+
+	public void increaseAge(int months) {
+		this.age += months;
+	}
+
+	public int getAge() {
+		return age;
+	}
+
+	public abstract boolean isWithdrawalTimeValid();
+
 }

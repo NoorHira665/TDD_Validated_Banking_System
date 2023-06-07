@@ -1,6 +1,8 @@
 package banking;
 
 public class SavingsAccount extends Account {
+	private boolean withdrawalMadeThisMonth = false;
+
 	public SavingsAccount(String ID, double apr) {
 		super(ID, apr);
 	}
@@ -28,4 +30,22 @@ public class SavingsAccount extends Account {
 		return "savings account";
 	}
 
+	@Override
+	public boolean isWithdrawalTimeValid() {
+		if (withdrawalMadeThisMonth == true) {
+			return false;
+		}
+		// withdrawalMadeThisMonth = true;
+		return true;
+	}
+
+	public void changeWithdrawalStatus() {
+		withdrawalMadeThisMonth = !withdrawalMadeThisMonth;
+	}
+
+	@Override
+	public void increaseAge(int months) {
+		super.increaseAge(months);
+		withdrawalMadeThisMonth = false;
+	}
 }

@@ -71,4 +71,12 @@ public class AccountTest {
 		assertEquals(APR, actual);
 
 	}
+
+	@Test
+	public void account_returns_age() {
+		checkingAccount.increaseAge(1);
+		double actual = checkingAccount.getAge();
+		assertEquals(actual, 1);
+	}
+
 }

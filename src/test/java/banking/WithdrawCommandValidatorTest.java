@@ -155,4 +155,21 @@ public class WithdrawCommandValidatorTest {
 		boolean actual = commandValidator.validate("deposit 22222222 100");
 		assertFalse(actual);
 	}
+
+	@Test
+	void max_one_withdrawal_per_month_from_savings_account() {
+		bank.withdrawMoneyThroughBank(ID_2, 200);
+		boolean actual = commandValidator.validate("withdraw 11111111 200");
+		assertFalse(actual);
+
+	}
+
+	@Test
+	void savings_account_can_withdraw_if_one_month_passed_after_previous_withdrawal() {
+		bank.addMoneyThroughBank(ID_2, 600);
+		bank.withdrawMoneyThroughBank(ID_2, 200);
+		bank.passTime(1);
+		boolean actual = commandValidator.validate("withdraw 11111111 200");
+		assertTrue(actual);
+	}
 }
