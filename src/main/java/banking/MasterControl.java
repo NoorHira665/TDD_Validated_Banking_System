@@ -23,7 +23,7 @@ public class MasterControl {
 				commandStorage.addInvalidCommand(command);
 			}
 		}
-		return commandStorage.getOutput();
+		return commandStorage.outputResult();
 	}
 
 }

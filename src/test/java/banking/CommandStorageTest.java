@@ -9,22 +9,25 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class CommandStorageTest {
-	private final String TEST_ACCOUNT_OUTPUT_STATE = "Savings 12345678 1000.50 2.00";
-	private final String TEST_ACCOUNT_OUTPUT_STATE_2 = "Checking 87654321 845.50 2.00";
-	private final double APR = 2.0;
+	private final String TEST_ACCOUNT_OUTPUT_STATE = "Savings 12345678 500.23 2.01";
+	private final String TEST_ACCOUNT_OUTPUT_STATE_2 = "Checking 87654321 500.23 2.01";
+	private final double APR = 2.0123;
 	private final String TEST_ID = "12345678";
 	private final String TEST_ID_2 = "87654321";
 	private final String VALID_COMMAND = "create checking 12345678";
-	private final String VALID_COMMAND_2 = "Deposit 12345678 700";
-	private final String VALID_COMMAND_3 = "Transfer 87654321 12345678 300";
-	private final String VALID_COMMAND_4 = "trAnsFer 12345678 87654321 300";
-	private final String VALID_COMMAND_5 = "Deposit 87654321 700";
+	private final String VALID_COMMAND_2 = "Deposit 12345678 500";
+	private final String VALID_COMMAND_4 = "trAnsFer 12345678 87654321 200";
+	private final String VALID_COMMAND_5 = "Deposit 87654321 500";
 	private final String INVALID_COMMAND = "blah";
 	private final String INVALID_COMMAND_2 = "create";
+	private final double TEST_AMOUNT = 500.2345;
+
 	public CommandStorage commandStorage;
 	List<String> TestInvalidCommandsList = new ArrayList<>();
 	List<String> TestValidCommandList = new ArrayList<>();
 	Bank bank;
+	List<String> TestValidCommandList2 = new ArrayList<>();
+	List<String> TestCompleteOutput = new ArrayList<>();
 
 	@BeforeEach
 	void setup() {
@@ -34,15 +37,22 @@ public class CommandStorageTest {
 	}
 
 	@Test
-	void invalid_commands_storage_is_empty_at_start() {
-		assertEquals(0, commandStorage.returnInvalidCommands().size());
+	void invalid_commands_list_is_empty_at_start() {
+		int actual = 0;
+		assertEquals(actual, commandStorage.returnInvalidCommands().size());
 	}
 
 	@Test
 	public void invalid_command_is_stored() {
 		commandStorage.addInvalidCommand(INVALID_COMMAND);
-		TestInvalidCommandsList.add(INVALID_COMMAND);
 		assertEquals(INVALID_COMMAND, commandStorage.returnInvalidCommands().get(0));
+	}
+
+	@Test
+	void size_of_invalid_command_list_is_one_when_one_command_added() {
+		commandStorage.addInvalidCommand(INVALID_COMMAND);
+		int actual = 1;
+		assertEquals(actual, commandStorage.returnInvalidCommands().size());
 	}
 
 	@Test
@@ -51,37 +61,30 @@ public class CommandStorageTest {
 		commandStorage.addInvalidCommand(INVALID_COMMAND_2);
 		TestInvalidCommandsList.add(INVALID_COMMAND);
 		TestInvalidCommandsList.add(INVALID_COMMAND_2);
-		assertEquals(INVALID_COMMAND, commandStorage.returnInvalidCommands().get(0));
-		assertEquals(INVALID_COMMAND_2, commandStorage.returnInvalidCommands().get(1));
-		System.out.println(commandStorage.getOutput());
+		assertEquals(TestInvalidCommandsList, commandStorage.returnInvalidCommands());
 	}
 
 	@Test
-	void only_one_invalid_command_is_currently_stored() {
-		commandStorage.addInvalidCommand(INVALID_COMMAND);
-		assertEquals(1, commandStorage.returnInvalidCommands().size());
-		System.out.println(commandStorage.getOutput());
-	}
-
-	@Test
-	void two_invalid_commands_currently_stored() {
+	void size_of_invalid_command_list_is_two_when_two_commands_added() {
 		commandStorage.addInvalidCommand(INVALID_COMMAND);
 		commandStorage.addInvalidCommand(INVALID_COMMAND_2);
-		assertEquals(2, commandStorage.returnInvalidCommands().size());
+		int actual = 2;
+		assertEquals(actual, commandStorage.returnInvalidCommands().size());
+
 	}
 
 	@Test
-	void transaction_history_is_empty_at_start() {
-		assertEquals(0, commandStorage.getValidCommands().size());
-		System.out.println(commandStorage.getOutput());
+	void valid_command_list_is_empty_at_start() {
+		int actual = 0;
+		assertEquals(actual, commandStorage.getValidCommands().size());
 	}
 
 	@Test
-	void valid_command_is_stored_for_an_id() {
+	void valid_command_can_be_stored_for_one_id() {
 		bank.openSavingsAccount(TEST_ID, APR);
 		commandStorage.addValidCommand(VALID_COMMAND_2);
-		assertEquals(VALID_COMMAND_2, commandStorage.getValidCommands().get(TEST_ID).get(0));
-		System.out.println(commandStorage.getOutput());
+		TestValidCommandList.add(VALID_COMMAND_2);
+		assertEquals(TestValidCommandList, commandStorage.getValidCommands().get(TEST_ID));
 	}
 
 	@Test
@@ -89,96 +92,144 @@ public class CommandStorageTest {
 		bank.openSavingsAccount(TEST_ID, APR);
 		commandStorage.addValidCommand(VALID_COMMAND_2);
 		commandStorage.addValidCommand(VALID_COMMAND_2);
-		assertEquals(VALID_COMMAND_2, commandStorage.getValidCommands().get(TEST_ID).get(0));
-		assertEquals(VALID_COMMAND_2, commandStorage.getValidCommands().get(TEST_ID).get(1));
-		System.out.println(commandStorage.getOutput());
+		TestValidCommandList.add(VALID_COMMAND_2);
+		TestValidCommandList.add(VALID_COMMAND_2);
+		assertEquals(TestValidCommandList, commandStorage.getValidCommands().get(TEST_ID));
 	}
 
 	@Test
-	void store_valid_commands_for_two_ids_transaction_history() {
+	void valid_commands_stored_for_two_ids() {
 		bank.openSavingsAccount(TEST_ID, APR);
 		bank.openCheckingAccount(TEST_ID_2, APR);
 		commandStorage.addValidCommand(VALID_COMMAND_2);
-		commandStorage.addValidCommand("DEpOsIt 87654321 200");
+		commandStorage.addValidCommand(VALID_COMMAND_5);
 		assertEquals(VALID_COMMAND_2, commandStorage.getValidCommands().get(TEST_ID).get(0));
-		assertEquals("DEpOsIt 87654321 200", commandStorage.getValidCommands().get(TEST_ID_2).get(0));
-		System.out.println(commandStorage.getOutput());
+		assertEquals(VALID_COMMAND_5, commandStorage.getValidCommands().get(TEST_ID_2).get(0));
+	}
+
+	@Test
+	void two_valid_commands_stored_for_two_ids() {
+		bank.openSavingsAccount(TEST_ID, APR);
+		bank.openCheckingAccount(TEST_ID_2, APR);
+		commandStorage.addValidCommand(VALID_COMMAND_2);
+		commandStorage.addValidCommand(VALID_COMMAND_5);
+		commandStorage.addValidCommand(VALID_COMMAND_4);
+		TestValidCommandList.add(VALID_COMMAND_2);
+		TestValidCommandList.add(VALID_COMMAND_4);
+		TestValidCommandList2.add(VALID_COMMAND_5);
+		TestValidCommandList2.add(VALID_COMMAND_4);
+		assertEquals(TestValidCommandList, commandStorage.getValidCommands().get(TEST_ID));
+		assertEquals(TestValidCommandList2, commandStorage.getValidCommands().get(TEST_ID_2));
+	}
+
+	@Test
+	void transfer_commands_added_to_both_accounts_transaction_history() {
+		bank.openSavingsAccount(TEST_ID, APR);
+		bank.openCheckingAccount(TEST_ID_2, APR);
+		commandStorage.addValidCommand(VALID_COMMAND_4);
+		assertEquals(VALID_COMMAND_4, commandStorage.getValidCommands().get(TEST_ID).get(0));
+		assertEquals(VALID_COMMAND_4, commandStorage.getValidCommands().get(TEST_ID_2).get(0));
 	}
 
 	@Test
 	void output_is_empty_initially() {
-		assertEquals(0, commandStorage.getOutput().size());
-		System.out.println(commandStorage.getOutput());
+		assertEquals(0, commandStorage.outputResult().size());
 	}
 
 	@Test
 	void correct_account_state_is_output() {
 		bank.openSavingsAccount(TEST_ID, APR);
-		bank.addMoneyThroughBank(TEST_ID, 1000.5023);
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.getOutput().get(0));
-		System.out.println(commandStorage.getOutput());
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
+		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.outputResult().get(0));
 	}
 
 	@Test
 	void can_output_two_account_states() {
 		bank.openSavingsAccount(TEST_ID, APR);
 		bank.openCheckingAccount(TEST_ID_2, APR);
-		bank.addMoneyThroughBank(TEST_ID, 1000.50234);
-		bank.addMoneyThroughBank(TEST_ID_2, 845.5);
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.getOutput().get(0));
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE_2, commandStorage.getOutput().get(1));
-		System.out.println(commandStorage.getOutput());
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
+		bank.addMoneyThroughBank(TEST_ID_2, TEST_AMOUNT);
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE_2);
+		assertEquals(TestCompleteOutput, commandStorage.outputResult());
+		System.out.println(commandStorage.outputResult());
 	}
 
 	@Test
-	void output_account_state_with_one_transaction_history() {
+	void valid_create_commands_not_part_of_transaction_history() {
 		bank.openSavingsAccount(TEST_ID, APR);
-		bank.addMoneyThroughBank(TEST_ID, 1000.50234);
-		commandStorage.addValidCommand(VALID_COMMAND_2);
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.getOutput().get(0));
-		assertEquals(VALID_COMMAND_2, commandStorage.getOutput().get(1));
-		System.out.println(commandStorage.getOutput());
-	}
-
-	@Test
-	void output_account_state_with_two_transaction_histories() {
-		bank.openSavingsAccount(TEST_ID, APR);
-		bank.openCheckingAccount(TEST_ID_2, APR);
-		bank.addMoneyThroughBank("12345678", 1000.50234);
-
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
 		commandStorage.addValidCommand(VALID_COMMAND);
-		commandStorage.addValidCommand(VALID_COMMAND_4);
+
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
+		assertEquals(TestCompleteOutput, commandStorage.outputResult());
+	}
+
+	@Test
+	void account_state_is_correct_with_one_transaction_history() {
+		bank.openSavingsAccount(TEST_ID, APR);
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
 		commandStorage.addValidCommand(VALID_COMMAND_2);
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.getOutput().get(0));
-		assertEquals(VALID_COMMAND_4, commandStorage.getOutput().get(1));
-		System.out.println(commandStorage.getOutput());
+
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
+		TestCompleteOutput.add(VALID_COMMAND_2);
+		assertEquals(TestCompleteOutput, commandStorage.outputResult());
+		System.out.println(commandStorage.outputResult());
+
+	}
+
+	@Test
+	void one_account_state_is_correct_with_two_transaction_histories() {
+		bank.openSavingsAccount(TEST_ID, APR);
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
+
+		commandStorage.addValidCommand(VALID_COMMAND_2);
+		commandStorage.addValidCommand(VALID_COMMAND_2);
+
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
+		TestCompleteOutput.add(VALID_COMMAND_2);
+		TestCompleteOutput.add(VALID_COMMAND_2);
+
+		assertEquals(TestCompleteOutput, commandStorage.outputResult());
+		System.out.println(commandStorage.outputResult());
 	}
 
 	@Test
 	void output_two_account_states_with_transaction_histories() {
 		bank.openSavingsAccount(TEST_ID, APR);
 		bank.openCheckingAccount(TEST_ID_2, APR);
-		bank.addMoneyThroughBank(TEST_ID, 1000.50234);
+
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
 		commandStorage.addValidCommand(VALID_COMMAND_2);
-		bank.addMoneyThroughBank(TEST_ID_2, 845.50423);
+		bank.addMoneyThroughBank(TEST_ID_2, TEST_AMOUNT);
 		commandStorage.addValidCommand(VALID_COMMAND_5);
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.getOutput().get(0));
-		assertEquals(VALID_COMMAND_2, commandStorage.getOutput().get(1));
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE_2, commandStorage.getOutput().get(2));
-		assertEquals(VALID_COMMAND_5, commandStorage.getOutput().get(3));
-		System.out.println(commandStorage.getOutput());
+
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
+		TestCompleteOutput.add(VALID_COMMAND_2);
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE_2);
+		TestCompleteOutput.add(VALID_COMMAND_5);
+
+		assertEquals(TestCompleteOutput, commandStorage.outputResult());
 	}
 
 	@Test
 	void output_account_state_transaction_history_and_invalid_commands() {
 		bank.openSavingsAccount(TEST_ID, APR);
-		bank.addMoneyThroughBank("12345678", 1000.50234);
-		commandStorage.addInvalidCommand(INVALID_COMMAND);
+		bank.addMoneyThroughBank(TEST_ID, TEST_AMOUNT);
+
 		commandStorage.addValidCommand(VALID_COMMAND_2);
-		assertEquals(TEST_ACCOUNT_OUTPUT_STATE, commandStorage.getOutput().get(0));
-		assertEquals(VALID_COMMAND_2, commandStorage.getOutput().get(1));
-		assertEquals(INVALID_COMMAND, commandStorage.getOutput().get(2));
-		System.out.println(commandStorage.getOutput());
+		commandStorage.addValidCommand(VALID_COMMAND_2);
+		commandStorage.addInvalidCommand(INVALID_COMMAND);
+		commandStorage.addInvalidCommand(INVALID_COMMAND_2);
+
+		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
+		TestCompleteOutput.add(VALID_COMMAND_2);
+		TestCompleteOutput.add(VALID_COMMAND_2);
+		TestCompleteOutput.add(INVALID_COMMAND);
+		TestCompleteOutput.add(INVALID_COMMAND_2);
+
+		assertEquals(TestCompleteOutput, commandStorage.outputResult());
+		System.out.println(commandStorage.outputResult());
 
 	}
 

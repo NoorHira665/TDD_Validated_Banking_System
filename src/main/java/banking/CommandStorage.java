@@ -43,7 +43,7 @@ public class CommandStorage {
 		}
 	}
 
-	private String getFormattedStatus(String accountID) {
+	protected String getFormattedStatus(String accountID) {
 		DecimalFormat decimalFormat = new DecimalFormat("0.00");
 		decimalFormat.setRoundingMode(RoundingMode.FLOOR);
 		Account account = bank.getAccountById(accountID);
@@ -52,7 +52,7 @@ public class CommandStorage {
 		return account.getAccountType() + " " + account.getID() + " " + formattedBalance + " " + formattedAPR;
 	}
 
-	public List<String> getOutput() {
+	public List<String> outputResult() {
 		List<String> output = new ArrayList<>();
 		for (String accountID : bank.getAccountOrder()) {
 			output.add(getFormattedStatus(accountID));
