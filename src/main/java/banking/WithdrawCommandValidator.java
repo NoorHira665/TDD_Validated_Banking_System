@@ -11,21 +11,10 @@ public class WithdrawCommandValidator extends CommandValidator {
 
 	public boolean validate(String[] inputString) {
 		if (inputStringHasEnoughComponents(inputString) && isAccountIDValid(inputString[1])
-				&& bank.accountExistsByQuickID(inputString[1]) && IsWithdrawAmountValid(inputString)
+				&& bank.accountExistsByQuickID(inputString[1]) && isAmountValid(inputString, false)
 				&& IsWithdrawalTimeValid(inputString)) {
 			return true;
 		} else {
-			return false;
-		}
-	}
-
-	private boolean IsWithdrawAmountValid(String[] inputString) {
-		try {
-			String withdrawAmount = inputString[2];
-			String accountID = inputString[1];
-			double numWithdraw = Double.parseDouble(withdrawAmount);
-			return bank.getAccountById(accountID).isWithdrawalAmountValid(numWithdraw);
-		} catch (NumberFormatException e) {
 			return false;
 		}
 	}

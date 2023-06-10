@@ -21,6 +21,22 @@ public class CommandValidator {
 		return (inputString.length >= STRING_COMPONENTS);
 	}
 
+	boolean isAmountValid(String[] inputString, boolean isDeposit) {
+		try {
+			String amount = inputString[2];
+			String accountID = inputString[1];
+			double numAmount = Double.parseDouble(amount);
+
+			if (isDeposit) {
+				return bank.getAccountById(accountID).isDepositAmountValid(numAmount);
+			} else {
+				return bank.getAccountById(accountID).isWithdrawalAmountValid(numAmount);
+			}
+		} catch (NumberFormatException e) {
+			return false;
+		}
+	}
+
 	public boolean validate(String inputString) {
 		String[] inputSplit = inputString.split("\\s");
 		String actionCommand = inputSplit[0];

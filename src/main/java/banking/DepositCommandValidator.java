@@ -11,20 +11,9 @@ public class DepositCommandValidator extends CommandValidator {
 
 	public boolean validate(String[] inputString) {
 		if (inputStringHasEnoughComponents(inputString) && isAccountIDValid(inputString[1])
-				&& bank.accountExistsByQuickID(inputString[1]) && IsDepositAmountValid(inputString)) {
+				&& bank.accountExistsByQuickID(inputString[1]) && isAmountValid(inputString, true)) {
 			return true;
 		} else {
-			return false;
-		}
-	}
-
-	private boolean IsDepositAmountValid(String[] inputString) {
-		try {
-			String depositAmount = inputString[2];
-			String accountID = inputString[1];
-			double numDeposit = Double.parseDouble(depositAmount);
-			return bank.getAccountById(accountID).isDepositAmountValid(numDeposit);
-		} catch (NumberFormatException e) {
 			return false;
 		}
 	}
