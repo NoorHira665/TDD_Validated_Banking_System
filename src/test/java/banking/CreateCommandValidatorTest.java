@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 public class CreateCommandValidatorTest {
 	private final String ID = "12345678";
-	private final String ID_2 = "87654321";
 	private final double APR = 2.0;
 	CommandValidator commandValidator;
 	Bank bank;
