@@ -76,22 +76,30 @@ public class Bank {
 		List<String> accountsToRemove = new ArrayList<>();
 
 		for (int counter = 0; counter < months; counter++) {
-			for (String accountId : accounts.keySet()) {
-				Account account = accounts.get(accountId);
-				if (account.balance == 0) {
-					accountsToRemove.add(accountId);
-				} else if (account.balance < 100) {
-					withdrawMoneyThroughBank(accountId, 25);
-				}
-				account.calculateAPR();
-				account.increaseAge(1);
-			}
+			updateAccounts(accountsToRemove);
 		}
+
+		removeAccounts(accountsToRemove);
+	}
+
+	private void updateAccounts(List<String> accountsToRemove) {
+		for (String accountId : accounts.keySet()) {
+			Account account = accounts.get(accountId);
+			if (account.balance == 0) {
+				accountsToRemove.add(accountId);
+			} else if (account.balance < 100) {
+				withdrawMoneyThroughBank(accountId, 25);
+			}
+			account.calculateAPR();
+			account.increaseAge(1);
+		}
+	}
+
+	private void removeAccounts(List<String> accountsToRemove) {
 		for (String accountID : accountsToRemove) {
 			accountOrder.remove(accountID);
 			accounts.remove(accountID);
 		}
-
 	}
 
 	List<String> getAccountOrder() {

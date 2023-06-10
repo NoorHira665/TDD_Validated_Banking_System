@@ -10,18 +10,13 @@ public class TransferCommandValidator extends CommandValidator {
 	}
 
 	public boolean validate(String[] inputString) {
-		if (inputStringHasEnoughComponents(inputString) && AreBothAccountIDsValid(inputString)
+		return inputStringHasEnoughComponents(inputString) && AreBothAccountIDsValid(inputString)
 				&& BothAccountsExist(inputString) && IsTransferAmountValid(inputString)
-				&& AreTransferAccountTypesValid(inputString) && TransferIDsNotSame(inputString)) {
-			return true;
-		} else {
-			return false;
-		}
+				&& AreTransferAccountTypesValid(inputString) && TransferIDsNotSame(inputString);
 	}
 
 	private boolean AreBothAccountIDsValid(String[] inputString) {
-		if (isAccountIDValid(inputString[1]) && isAccountIDValid(inputString[2])
-				&& (inputString[1] != inputString[2])) {
+		if (isAccountIDValid(inputString[1]) && isAccountIDValid(inputString[2])) {
 			return true;
 		} else {
 			return false;

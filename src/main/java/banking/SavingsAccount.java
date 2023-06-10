@@ -35,7 +35,6 @@ public class SavingsAccount extends Account {
 		if (withdrawalMadeThisMonth == true) {
 			return false;
 		}
-		// withdrawalMadeThisMonth = true;
 		return true;
 	}
 
