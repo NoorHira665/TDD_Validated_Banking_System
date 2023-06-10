@@ -29,10 +29,8 @@ public class CommandStorage {
 			insertIntoValidCommandMap(validCommands, splitString[1], formattedValidCommand);
 		} else if (splitString[0].equalsIgnoreCase("transfer")) {
 			handleTransferCommand(splitString, formattedValidCommand);
-		} else if (splitString[0].equalsIgnoreCase("create")) {
-			if (validCommands.containsKey(splitString[2])) {
-				validCommands.remove(splitString[2]);
-			}
+		} else if (splitString[0].equalsIgnoreCase("create") && (validCommands.containsKey(splitString[2]))) {
+			validCommands.remove(splitString[2]);
 		}
 	}
 
