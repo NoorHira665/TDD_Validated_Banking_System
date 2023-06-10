@@ -114,6 +114,18 @@ public class TransferCommandValidatorTest {
 	}
 
 	@Test
+	void account_ID_of_sending_account_should_be_valid() {
+		boolean actual = commandValidator.validate("transfer 1345678 11111111 0");
+		assertFalse(actual);
+	}
+
+	@Test
+	void account_ID_of_receiving_account_should_be_valid() {
+		boolean actual = commandValidator.validate("transfer 12345678 1 0");
+		assertFalse(actual);
+	}
+
+	@Test
 	void can_transfer_between_checking_accounts() {
 		boolean actual = commandValidator.validate("transfer 12345678 22222222 200");
 		assertTrue(actual);

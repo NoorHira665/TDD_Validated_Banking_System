@@ -11,4 +11,5 @@ public class WithdrawCommandProcessor extends CommandProcessor {
 		double amount = Double.parseDouble(splitString[2]);
 		bank.withdrawMoneyThroughBank(accountID, amount);
 	}
+
 }

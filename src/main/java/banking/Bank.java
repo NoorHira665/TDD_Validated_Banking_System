@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 public class Bank {
-	CommandStorage commandStorage;
 	private Map<String, Account> accounts;
 	private ArrayList<String> accountOrder;
 
@@ -42,7 +41,7 @@ public class Bank {
 	}
 
 	public void withdrawMoneyThroughBank(String accountId, double amount) {
-		Account account = (Account) accounts.get(accountId);
+		Account account = accounts.get(accountId);
 		account.withdrawMoney(amount);
 		if (account.getAccountType() == "Savings") {
 			SavingsAccount savingsAccount = (SavingsAccount) account;
@@ -66,7 +65,6 @@ public class Bank {
 	public void transferMoneyThroughBank(String accountID, String accountID2, double amount) {
 		if (amount >= getAccountById(accountID).getBalance()) {
 			addMoneyThroughBank(accountID2, getAccountById(accountID).getBalance());
-			// withdrawMoneyThroughBank(accountID, getAccountById(accountID).getBalance());
 			getAccountById(accountID).withdrawMoney(getAccountById(accountID).getBalance());
 		} else {
 			addMoneyThroughBank(accountID2, amount);

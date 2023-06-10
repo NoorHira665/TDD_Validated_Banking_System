@@ -21,10 +21,10 @@ public class WithdrawCommandValidator extends CommandValidator {
 
 	private boolean IsWithdrawAmountValid(String[] inputString) {
 		try {
-			String depositAmount = inputString[2];
+			String withdrawAmount = inputString[2];
 			String accountID = inputString[1];
-			double numDeposit = Double.parseDouble(depositAmount);
-			return bank.getAccountById(accountID).isWithdrawalAmountValid(numDeposit);
+			double numWithdraw = Double.parseDouble(withdrawAmount);
+			return bank.getAccountById(accountID).isWithdrawalAmountValid(numWithdraw);
 		} catch (NumberFormatException e) {
 			return false;
 		}

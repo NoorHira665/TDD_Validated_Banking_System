@@ -6,7 +6,7 @@ public abstract class Account {
 	private double apr;
 	private int age = 0;
 
-	public Account(String ID, double apr) {
+	protected Account(String ID, double apr) {
 		this.apr = apr;
 		this.balance = 0;
 		this.id = ID;
