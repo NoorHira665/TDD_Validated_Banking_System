@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public class Bank {
+	CommandStorage commandStorage;
 	private Map<String, Account> accounts;
 	private ArrayList<String> accountOrder;
 
@@ -89,8 +90,8 @@ public class Bank {
 			}
 		}
 		for (String accountID : accountsToRemove) {
-			accounts.remove(accountID);
 			accountOrder.remove(accountID);
+			accounts.remove(accountID);
 		}
 
 	}

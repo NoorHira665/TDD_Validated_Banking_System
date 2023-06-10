@@ -24,48 +24,68 @@ public class CommandStorage {
 		return invalidCommands;
 	}
 
-	public void addValidCommand(String command) {
-		String[] commandArguments = command.split(" ");
-		if (commandArguments[0].equalsIgnoreCase("withdraw") || commandArguments[0].equalsIgnoreCase("deposit")) {
-			insertIntoValidCommandMap(validCommands, commandArguments[1], command);
-		} else if (commandArguments[0].equalsIgnoreCase("transfer")) {
-			insertIntoValidCommandMap(validCommands, commandArguments[1], command);
-			insertIntoValidCommandMap(validCommands, commandArguments[2], command);
+	public void addValidCommand(String inputString) {
+		String[] splitString = inputString.split(" ");
+		String formattedValidCommand = formatValidCommand(splitString);
+		if (splitString[0].equalsIgnoreCase("withdraw") || splitString[0].equalsIgnoreCase("deposit")) {
+			insertIntoValidCommandMap(validCommands, splitString[1], formattedValidCommand);
+		} else if (splitString[0].equalsIgnoreCase("transfer")) {
+			insertIntoValidCommandMap(validCommands, splitString[1], formattedValidCommand);
+			insertIntoValidCommandMap(validCommands, splitString[2], formattedValidCommand);
+		} else if (splitString[0].equalsIgnoreCase("create")) {
+			if (validCommands.containsKey(splitString[2])) {
+				validCommands.remove(splitString[2]);
+			}
 		}
 	}
 
-	private void insertIntoValidCommandMap(Map<String, List<String>> map, String accountID, String command) {
-		if (map.get(accountID) != null) {
-			map.get(accountID).add(command);
-		} else if (map.get(accountID) == null) {
-			map.put(accountID, new ArrayList<>());
-			map.get(accountID).add(command);
+	public Map<String, List<String>> getValidCommands() {
+		return validCommands;
+	}
+
+	private void insertIntoValidCommandMap(Map<String, List<String>> validCommands, String accountID, String command) {
+		if (validCommands.containsKey(accountID)) {
+			validCommands.get(accountID).add(command);
+		} else {
+			validCommands.put(accountID, new ArrayList<>());
+			validCommands.get(accountID).add(command);
 		}
 	}
 
-	protected String getFormattedStatus(String accountID) {
+	protected String formatAccountStatus(String accountID) {
 		DecimalFormat decimalFormat = new DecimalFormat("0.00");
 		decimalFormat.setRoundingMode(RoundingMode.FLOOR);
+
 		Account account = bank.getAccountById(accountID);
-		String formattedBalance = decimalFormat.format(account.getBalance());
-		String formattedAPR = decimalFormat.format(account.getApr());
+		double balance = account.getBalance();
+		double apr = account.getApr();
+		String formattedBalance = decimalFormat.format(balance);
+		String formattedAPR = decimalFormat.format(apr);
 		return account.getAccountType() + " " + account.getID() + " " + formattedBalance + " " + formattedAPR;
+	}
+
+	protected String formatValidCommand(String[] validCommand) {
+		String firstWord = validCommand[0];
+		String formattedFirstWord = firstWord.substring(0, 1).toUpperCase() + firstWord.substring(1).toLowerCase();
+
+		StringBuilder formattedString = new StringBuilder(formattedFirstWord);
+		for (int i = 1; i < validCommand.length; i++) {
+			formattedString.append(" ").append(validCommand[i]);
+		}
+		return formattedString.toString();
 	}
 
 	public List<String> outputResult() {
 		List<String> output = new ArrayList<>();
 		for (String accountID : bank.getAccountOrder()) {
-			output.add(getFormattedStatus(accountID));
-			if (validCommands.get(accountID) != null) {
+			String formattedStatus = formatAccountStatus(accountID);
+			output.add(formattedStatus);
+			if (validCommands.containsKey(accountID)) {
 				output.addAll(validCommands.get(accountID));
 			}
 		}
 		output.addAll(invalidCommands);
 		return output;
-	}
-
-	public Map<String, List<String>> getValidCommands() {
-		return validCommands;
 	}
 
 }

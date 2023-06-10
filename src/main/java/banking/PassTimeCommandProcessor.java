@@ -5,8 +5,8 @@ public class PassTimeCommandProcessor extends CommandProcessor {
 		super(bank);
 	}
 
-	void execute(String[] commandArguments) {
-		int months = Integer.parseInt(commandArguments[1]);
+	void execute(String[] inputString) {
+		int months = Integer.parseInt(inputString[1]);
 		bank.passTime(months);
 	}
 

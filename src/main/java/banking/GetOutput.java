@@ -15,7 +15,7 @@ public class GetOutput {
 	public List<String> getOutput() {
 		List<String> output = new ArrayList<>();
 		for (String accountID : bank.getAccountOrder()) {
-			output.add(commandStorage.getFormattedStatus(accountID));
+			output.add(commandStorage.formatAccountStatus(accountID));
 			if (commandStorage.getValidCommands().get(accountID) != null) {
 				output.addAll(commandStorage.getValidCommands().get(accountID));
 			}

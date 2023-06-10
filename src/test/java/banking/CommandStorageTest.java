@@ -1,6 +1,7 @@
 package banking;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,8 +17,10 @@ public class CommandStorageTest {
 	private final String TEST_ID_2 = "87654321";
 	private final String VALID_COMMAND = "create checking 12345678";
 	private final String VALID_COMMAND_2 = "Deposit 12345678 500";
-	private final String VALID_COMMAND_4 = "trAnsFer 12345678 87654321 200";
+	private final String VALID_COMMAND_4 = "Transfer 12345678 87654321 200";
 	private final String VALID_COMMAND_5 = "Deposit 87654321 500";
+	private final String VALID_COMMAND_CASE_INSENSITIVE_TEST = "DEpOsiT 87654321 500";
+
 	private final String INVALID_COMMAND = "blah";
 	private final String INVALID_COMMAND_2 = "create";
 	private final double TEST_AMOUNT = 500.2345;
@@ -75,8 +78,7 @@ public class CommandStorageTest {
 
 	@Test
 	void valid_command_list_is_empty_at_start() {
-		int actual = 0;
-		assertEquals(actual, commandStorage.getValidCommands().size());
+		assertTrue(commandStorage.getValidCommands().isEmpty());
 	}
 
 	@Test
@@ -123,6 +125,14 @@ public class CommandStorageTest {
 	}
 
 	@Test
+	void create_commands_not_added_to_valid_commands() {
+		bank.openSavingsAccount(TEST_ID, APR);
+		commandStorage.addValidCommand(VALID_COMMAND);
+
+		assertTrue(commandStorage.getValidCommands().isEmpty());
+	}
+
+	@Test
 	void transfer_commands_added_to_both_accounts_transaction_history() {
 		bank.openSavingsAccount(TEST_ID, APR);
 		bank.openCheckingAccount(TEST_ID_2, APR);
@@ -133,7 +143,7 @@ public class CommandStorageTest {
 
 	@Test
 	void output_is_empty_initially() {
-		assertEquals(0, commandStorage.outputResult().size());
+		assertTrue(commandStorage.outputResult().isEmpty());
 	}
 
 	@Test
@@ -163,6 +173,16 @@ public class CommandStorageTest {
 
 		TestCompleteOutput.add(TEST_ACCOUNT_OUTPUT_STATE);
 		assertEquals(TestCompleteOutput, commandStorage.outputResult());
+	}
+
+	@Test
+	void valid_command_first_word_formatted() {
+		bank.openSavingsAccount(TEST_ID_2, APR);
+		bank.addMoneyThroughBank(TEST_ID_2, TEST_AMOUNT);
+		commandStorage.addValidCommand(VALID_COMMAND_CASE_INSENSITIVE_TEST);
+
+		assertEquals("Deposit 87654321 500", commandStorage.outputResult().get(1));
+
 	}
 
 	@Test

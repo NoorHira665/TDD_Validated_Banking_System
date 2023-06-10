@@ -2,7 +2,7 @@ package banking;
 
 public class PassTimeCommandValidator extends CommandValidator {
 
-	private final double DEPOSIT_STRING_LENGTH = 2;
+	private final double PASS_TIME_STRING_LENGTH = 2;
 
 	public PassTimeCommandValidator(Bank bank) {
 		super(bank);
@@ -33,7 +33,7 @@ public class PassTimeCommandValidator extends CommandValidator {
 
 	@Override
 	public boolean inputStringHasEnoughComponents(String[] inputString) {
-		if (inputString.length == DEPOSIT_STRING_LENGTH) {
+		if (inputString.length == PASS_TIME_STRING_LENGTH) {
 			return true;
 		} else {
 			return false;

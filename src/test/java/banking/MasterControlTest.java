@@ -141,6 +141,197 @@ public class MasterControlTest {
 	}
 
 	@Test
+	void invalid_commands_output_as_a_list() {
+		input.add("im");
+		input.add("tired");
+		input.add("deposit 123456 1000");
+		input.add("transfer 12345678 87654321 100");
+		List<String> actual = masterControl.start(input);
+
+		assertEquals("im", actual.get(0));
+		assertEquals("tired", actual.get(1));
+		assertEquals("deposit 123456 1000", actual.get(2));
+		assertEquals("transfer 12345678 87654321 100", actual.get(3));
+
+	}
+
+	@Test
+	void valid_create_command_creates_account_and_stores_transaction_history() {
+		input.add("Create checking 12345678 1.245");
+		input.add("depoSit 12345678 500");
+		input.add("withdraw 12345678 100");
+		input.add("pass 1");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(3, actual.size());
+		assertEquals("Checking 12345678 400.41 1.24", actual.get(0));
+		assertEquals("Deposit 12345678 500", actual.get(1));
+		assertEquals("Withdraw 12345678 100", actual.get(2));
+	}
+
+	@Test
+	void valid_create_command_creates_account_and_stores_transaction_history_with_invalid_command_at_end() {
+		input.add("Create checking 12345678 1.245");
+		input.add("depoSit 12345678 500");
+		input.add("withdraw 12345678 100");
+		input.add("pass 1");
+		input.add("withdraw 12345678");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(4, actual.size());
+		assertEquals("Checking 12345678 400.41 1.24", actual.get(0));
+		assertEquals("Deposit 12345678 500", actual.get(1));
+		assertEquals("Withdraw 12345678 100", actual.get(2));
+		assertEquals("withdraw 12345678", actual.get(3));
+
+	}
+
+	@Test
+	void valid_create_commands_create_two_account_and_stores_transaction_history_with_invalid_command_at_end() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Create saviNgs 87654321 2.005");
+		input.add("depoSit 12345678 500");
+		input.add("withdraw 12345678 100");
+		input.add("depoSit 87654321 1900");
+		input.add("transfer 12345678 87654321 100");
+		input.add("withdraw 12345678");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(8, actual.size());
+		assertEquals("Checking 12345678 300.00 1.24", actual.get(0));
+		assertEquals("Deposit 12345678 500", actual.get(1));
+		assertEquals("Withdraw 12345678 100", actual.get(2));
+		assertEquals("Transfer 12345678 87654321 100", actual.get(3));
+		assertEquals("Savings 87654321 2000.00 2.00", actual.get(4));
+		assertEquals("Deposit 87654321 1900", actual.get(5));
+		assertEquals("Transfer 12345678 87654321 100", actual.get(6));
+		assertEquals("withdraw 12345678", actual.get(7));
+	}
+
+	@Test
+	void empty_account_removed_and_no_transaction_history_displayed() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Withdraw 12345678 100");
+		input.add("pass 1");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(0, actual.size());
+	}
+
+	@Test
+	void can_create_account_with_a_previously_closed_account_id() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Deposit 12345678 0");
+		input.add("Withdraw 12345678 100");
+		input.add("Withdraw 12345678 0");
+		input.add("pass 1");
+		input.add("Create savings 12345678 2.00");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(1, actual.size());
+		assertEquals("Savings 12345678 0.00 2.00", actual.get(0));
+		System.out.println(actual);
+	}
+
+	@Test
+	void only_display_transactions_of_new_account_if_made_with_previously_used_id() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Deposit 12345678 0");
+		input.add("Withdraw 12345678 100");
+		input.add("Withdraw 12345678 0");
+		input.add("pass 1");
+		input.add("Create savings 12345678 2.00");
+		input.add("Deposit 12345678 400");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(2, actual.size());
+		assertEquals("Savings 12345678 400.00 2.00", actual.get(0));
+		assertEquals("Deposit 12345678 400", actual.get(1));
+		System.out.println(actual);
+	}
+
+	@Test
+	void display_transfer_transactions_of_removed_account_if_part_of_transfer() {
+		input.add("Create checking 12345678 0.0");
+		input.add("Deposit 12345678 0");
+		input.add("Withdraw 12345678 100");
+		input.add("Create checking 11111111 1.2");
+		input.add("Deposit 11111111 100");
+		input.add("Transfer 11111111 12345678 0");
+		input.add("pass 1");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(3, actual.size());
+		assertEquals("Checking 11111111 100.10 1.20", actual.get(0));
+		assertEquals("Deposit 11111111 100", actual.get(1));
+		assertEquals("Transfer 11111111 12345678 0", actual.get(2));
+		System.out.println(actual);
+	}
+
+	@Test
+	void transfer_transaction_does_not_show_up_if_both_accounts_removed() {
+		input.add("Create checking 12345678 0.0");
+		input.add("Deposit 12345678 0");
+		input.add("Create checking 11111111 1.2");
+		input.add("Transfer 11111111 12345678 0");
+		input.add("pass 1");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(0, actual.size());
+		System.out.println(actual);
+	}
+
+	@Test
+	void no_two_accounts_with_same_id_created() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Deposit 12345678 100");
+		input.add("Withdraw 12345678 50");
+		input.add("Create savings 12345678 2.00");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(4, actual.size());
+		assertEquals("Checking 12345678 50.00 1.24", actual.get(0));
+		assertEquals("Deposit 12345678 100", actual.get(1));
+		assertEquals("Withdraw 12345678 50", actual.get(2));
+		assertEquals("Create savings 12345678 2.00", actual.get(3));
+		System.out.println(actual);
+	}
+
+	@Test
+	void transferring_between_same_account_is_invalid() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Deposit 12345678 100");
+		input.add("Transfer 12345678 12345678 0");
+		input.add("Create savings 87654321 2.00");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(4, actual.size());
+		assertEquals("Checking 12345678 100.00 1.24", actual.get(0));
+		assertEquals("Deposit 12345678 100", actual.get(1));
+		assertEquals("Savings 87654321 0.00 2.00", actual.get(2));
+		assertEquals("Transfer 12345678 12345678 0", actual.get(3));
+
+		System.out.println(actual);
+	}
+
+	@Test
+	void pass_time_with_multiple_accounts_present() {
+		input.add("Create checking 12345678 1.245");
+		input.add("Deposit 12345678 100");
+		input.add("Create checking 11111111 1.5");
+		input.add("Create cd 87654321 2.1 2000");
+		input.add("pass 1");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(3, actual.size());
+		assertEquals("Checking 12345678 100.10 1.24", actual.get(0));
+		assertEquals("Deposit 12345678 100", actual.get(1));
+		assertEquals("Cd 87654321 2014.03 2.10", actual.get(2));
+
+		System.out.println(actual);
+	}
+
+	@Test
 	void sample_make_sure_this_passes_unchanged_or_you_will_fail() {
 		input.add("Create savings 12345678 0.6");
 		input.add("Deposit 12345678 700");

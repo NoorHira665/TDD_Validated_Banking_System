@@ -131,4 +131,21 @@ public class TransferCommandValidatorTest {
 		assertTrue(actual);
 	}
 
+	@Test
+	void cant_transfer_between_same_account() {
+		boolean actual = commandValidator.validate("transfer 22222222 22222222 200");
+		assertFalse(actual);
+	}
+
+	@Test
+	void transfer_should_follow_withdraw_rule_of_sending_account() {
+		boolean actual = commandValidator.validate("transfer 11111111 33333333 1500");
+		assertFalse(actual);
+	}
+
+	@Test
+	void transfer_should_follow_deposit_rule_of_receiving_account() {
+		boolean actual = commandValidator.validate("transfer 11111111 22222222 1500");
+		assertFalse(actual);
+	}
 }

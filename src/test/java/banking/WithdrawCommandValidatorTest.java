@@ -170,6 +170,7 @@ public class WithdrawCommandValidatorTest {
 
 	@Test
 	void CD_withdrawal_invalid_if_age_below_12_months() {
+		bank.passTime(2);
 		boolean actual = commandValidator.validate("withdraw 22222222 1000");
 		assertFalse(actual);
 	}

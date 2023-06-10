@@ -41,13 +41,6 @@ public abstract class Account {
 
 	public abstract boolean isWithdrawalAmountValid(double numDeposit);
 
-	/*
-	 * public void calculateAPR() { age += 1; if
-	 * (getAccountType().equalsIgnoreCase("cd")) { for (int weekCounter = 0;
-	 * weekCounter < 4; weekCounter++) { balance += ((apr / 100) / 12) * balance; }
-	 * } else { balance += ((apr / 100) / 12) * balance; } }
-	 */
-
 	public void calculateAPR() {
 		balance += ((apr / 100) / 12) * balance;
 	}

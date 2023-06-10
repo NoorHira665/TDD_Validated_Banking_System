@@ -25,7 +25,7 @@ public class DepositCommandValidatorTest {
 
 	@Test
 	void deposit_command_is_valid() {
-		boolean actual = commandValidator.validate("deposit 12345678 1000");
+		boolean actual = commandValidator.validate("deposit 12345678 1000.00");
 		assertTrue(actual);
 	}
 
@@ -72,6 +72,12 @@ public class DepositCommandValidatorTest {
 	}
 
 	@Test
+	void deposit_command_can_have_whitespace_at_end() {
+		boolean actual = commandValidator.validate("deposit 12345678 1000   ");
+		assertTrue(actual);
+	}
+
+	@Test
 	void deposit_amount_cant_be_negative_for_checking() {
 		boolean actual = commandValidator.validate("deposit 12345678 -1");
 		assertFalse(actual);
@@ -79,7 +85,7 @@ public class DepositCommandValidatorTest {
 
 	@Test
 	void deposit_amount_cant_be_more_than_max_value_for_savings() {
-		boolean actual = commandValidator.validate("deposit 11111111 2501");
+		boolean actual = commandValidator.validate("deposit 11111111 2500.001");
 		assertFalse(actual);
 	}
 

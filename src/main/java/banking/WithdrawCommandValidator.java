@@ -2,7 +2,7 @@ package banking;
 
 public class WithdrawCommandValidator extends CommandValidator {
 
-	private final double DEPOSIT_STRING_LENGTH = 3;
+	private final double WITHDRAW_STRING_LENGTH = 3;
 
 	public WithdrawCommandValidator(Bank bank) {
 		super(bank);
@@ -37,7 +37,7 @@ public class WithdrawCommandValidator extends CommandValidator {
 
 	@Override
 	public boolean inputStringHasEnoughComponents(String[] inputString) {
-		if (inputString.length == DEPOSIT_STRING_LENGTH) {
+		if (inputString.length == WITHDRAW_STRING_LENGTH) {
 			return true;
 		} else {
 			return false;

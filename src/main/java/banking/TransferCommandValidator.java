@@ -12,7 +12,7 @@ public class TransferCommandValidator extends CommandValidator {
 	public boolean validate(String[] inputString) {
 		if (inputStringHasEnoughComponents(inputString) && AreBothAccountIDsValid(inputString)
 				&& BothAccountsExist(inputString) && IsTransferAmountValid(inputString)
-				&& AreTransferAccountTypesValid(inputString)) {
+				&& AreTransferAccountTypesValid(inputString) && TransferIDsNotSame(inputString)) {
 			return true;
 		} else {
 			return false;
@@ -20,10 +20,20 @@ public class TransferCommandValidator extends CommandValidator {
 	}
 
 	private boolean AreBothAccountIDsValid(String[] inputString) {
-		if (isAccountIDValid(inputString[1]) && isAccountIDValid(inputString[2])) {
+		if (isAccountIDValid(inputString[1]) && isAccountIDValid(inputString[2])
+				&& (inputString[1] != inputString[2])) {
 			return true;
 		} else {
 			return false;
+		}
+
+	}
+
+	private boolean TransferIDsNotSame(String[] inputString) {
+		if (inputString[1].equals(inputString[2])) {
+			return false;
+		} else {
+			return true;
 		}
 
 	}
@@ -52,7 +62,8 @@ public class TransferCommandValidator extends CommandValidator {
 		try {
 			String transferAmount = inputString[3];
 			double numTransfer = Double.parseDouble(transferAmount);
-			if (numTransfer >= 0) {
+			if (numTransfer >= 0 && bank.getAccountById(inputString[1]).isWithdrawalAmountValid(numTransfer)
+					&& bank.getAccountById(inputString[2]).isDepositAmountValid(numTransfer)) {
 				return true;
 			} else {
 				return false;
