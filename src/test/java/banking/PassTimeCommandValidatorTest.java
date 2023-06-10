@@ -66,6 +66,12 @@ public class PassTimeCommandValidatorTest {
 	}
 
 	@Test
+	void pass_time_command_can_have_whitespace_at_end() {
+		boolean actual = commandValidator.validate("pass 4   ");
+		assertTrue(actual);
+	}
+
+	@Test
 	void pass_time_cannot_be_more_than_max_value() {
 		boolean actual = commandValidator.validate("pass 61");
 		assertFalse(actual);

@@ -189,6 +189,7 @@ public class WithdrawCommandValidatorTest {
 		String strBalance = Double.toString(balance);
 		boolean actual = commandValidator.validate("withdraw 22222222 " + strBalance);
 		assertTrue(actual);
+		System.out.println(strBalance);
 	}
 
 	@Test

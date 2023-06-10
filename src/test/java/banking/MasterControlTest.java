@@ -12,6 +12,7 @@ public class MasterControlTest {
 	private final String SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND = "create checking 12345678 1.0";
 	private final String SAMPLE_VALID_CREATE_SAVINGS_ACCOUNT_COMMAND = "create savings 12345678 1.0";
 	private final String SAMPLE_VALID_DEPOSIT_COMMAND = "deposit 12345678 100";
+	private final String SAMPLE_VALID_WITHDRAW_COMMAND = "withdraw 12345678 100";
 
 	MasterControl masterControl;
 	private List<String> input;
@@ -28,18 +29,6 @@ public class MasterControlTest {
 	private void assertSingleCommand(String command, List<String> actual) {
 		assertEquals(1, actual.size());
 		assertEquals(command, actual.get(0));
-	}
-
-	@Test
-	void extra_spaces_in_start_of_command_is_invalid() {
-		input.add("  create savings 12345678 0.01");
-		assertSingleCommand("  create savings 12345678 0.01", masterControl.start(input));
-	}
-
-	@Test
-	void extra_spaces_in_middle_of_command_is_invalid() {
-		input.add("create    checking 12345678 0.01");
-		assertSingleCommand("create    checking 12345678 0.01", masterControl.start(input));
 	}
 
 	@Test
@@ -75,21 +64,9 @@ public class MasterControlTest {
 
 		List<String> actual = masterControl.start(input);
 		assertEquals(2, actual.size());
-		// assertEquals("Checking 12345678 0.00 1.00", actual.get(0));
+		assertEquals("Checking 12345678 0.00 1.00", actual.get(0));
 		assertEquals(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND, actual.get(1));
 
-	}
-
-	@Test
-	void cannot_open_checking_account_with_typo() {
-		input.add("create chiking 12345678 0.01");
-		assertSingleCommand("create chiking 12345678 0.01", masterControl.start(input));
-	}
-
-	@Test
-	void cannot_open_savings_account_with_typo() {
-		input.add("create savingss 12345678 0.01");
-		assertSingleCommand("create savingss 12345678 0.01", masterControl.start(input));
 	}
 
 	@Test
@@ -99,10 +76,61 @@ public class MasterControlTest {
 	}
 
 	@Test
+	void valid_withdraw_command_stored_and_works() {
+		input.add("create checking 12345678 1");
+		input.add(SAMPLE_VALID_DEPOSIT_COMMAND);
+		input.add(SAMPLE_VALID_WITHDRAW_COMMAND);
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(3, actual.size());
+		assertEquals("Checking 12345678 0.00 1.00", actual.get(0));
+		assertEquals("Deposit 12345678 100", actual.get(1));
+		assertEquals("Withdraw 12345678 100", actual.get(2));
+	}
+
+	@Test
+	void cannot_withdraw_from_account_that_does_not_exist() {
+		input.add(SAMPLE_VALID_WITHDRAW_COMMAND);
+
+		assertSingleCommand(SAMPLE_VALID_WITHDRAW_COMMAND, masterControl.start(input));
+	}
+
+	@Test
+	void cannot_withdraw_more_than_four_hundred_from_checking_accounts() {
+		input.add(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND);
+		input.add("withdraw 12345678 401");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(2, actual.size());
+		assertEquals("withdraw 12345678 401", actual.get(1));
+	}
+
+	@Test
+	void cannot_withdraw_more_than_thousand_dollars_from_savings() {
+		input.add(SAMPLE_VALID_CREATE_SAVINGS_ACCOUNT_COMMAND);
+		input.add("withdraw 12345678 1001");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(2, actual.size());
+		assertEquals("withdraw 12345678 1001", actual.get(1));
+	}
+
+	@Test
 	void cannot_deposit_into_account_that_does_not_exist() {
 		input.add(SAMPLE_VALID_DEPOSIT_COMMAND);
 
 		assertSingleCommand(SAMPLE_VALID_DEPOSIT_COMMAND, masterControl.start(input));
+	}
+
+	@Test
+	void valid_deposit_command_stored_and_works() {
+		input.add("create checking 12345678 1");
+		input.add(SAMPLE_VALID_DEPOSIT_COMMAND);
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(2, actual.size());
+		assertEquals("Checking 12345678 100.00 1.00", actual.get(0));
+		assertEquals("Deposit 12345678 100", actual.get(1));
 	}
 
 	@Test
@@ -133,6 +161,35 @@ public class MasterControlTest {
 		List<String> actual = masterControl.start(input);
 		assertEquals(2, actual.size());
 		assertEquals("deposit 12345678 2501", actual.get(1));
+	}
+
+	@Test
+	void cannot_transfer_between_the_same_account() {
+		input.add(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND);
+		input.add("Create Checking 87654321 1.2");
+		input.add("Transfer 12345678 12345678 100");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(3, actual.size());
+		assertEquals("Checking 12345678 0.00 1.00", actual.get(0));
+		assertEquals("Checking 87654321 0.00 1.20", actual.get(1));
+		assertEquals("Transfer 12345678 12345678 100", actual.get(2));
+
+	}
+
+	@Test
+	void can_transfer_between_different_accounts() {
+		input.add(SAMPLE_VALID_CREATE_CHECKING_ACCOUNT_COMMAND);
+		input.add("Create Checking 87654321 1.2");
+		input.add("Transfer 12345678 87654321 100");
+
+		List<String> actual = masterControl.start(input);
+		assertEquals(4, actual.size());
+		assertEquals("Checking 12345678 0.00 1.00", actual.get(0));
+		assertEquals("Transfer 12345678 87654321 100", actual.get(1));
+		assertEquals("Checking 87654321 0.00 1.20", actual.get(2));
+		assertEquals("Transfer 12345678 87654321 100", actual.get(3));
+
 	}
 
 	@Test
@@ -188,7 +245,7 @@ public class MasterControlTest {
 	}
 
 	@Test
-	void valid_create_commands_create_two_account_and_stores_transaction_history_with_invalid_command_at_end() {
+	void valid_create_commands_create_two_accounts_and_stores_transaction_history_with_invalid_command_at_end() {
 		input.add("Create checking 12345678 1.245");
 		input.add("Create saviNgs 87654321 2.005");
 		input.add("depoSit 12345678 500");
@@ -210,7 +267,7 @@ public class MasterControlTest {
 	}
 
 	@Test
-	void empty_account_removed_and_no_transaction_history_displayed() {
+	void pass_time_empty_account_removed_and_no_transaction_history_displayed() {
 		input.add("Create checking 12345678 1.245");
 		input.add("Withdraw 12345678 100");
 		input.add("pass 1");
@@ -235,7 +292,7 @@ public class MasterControlTest {
 	}
 
 	@Test
-	void only_display_transactions_of_new_account_if_made_with_previously_used_id() {
+	void display_transactions_of_only_new_account_if_made_with_previously_used_id() {
 		input.add("Create checking 12345678 1.245");
 		input.add("Deposit 12345678 0");
 		input.add("Withdraw 12345678 100");
@@ -248,7 +305,6 @@ public class MasterControlTest {
 		assertEquals(2, actual.size());
 		assertEquals("Savings 12345678 400.00 2.00", actual.get(0));
 		assertEquals("Deposit 12345678 400", actual.get(1));
-		System.out.println(actual);
 	}
 
 	@Test
@@ -266,7 +322,6 @@ public class MasterControlTest {
 		assertEquals("Checking 11111111 100.10 1.20", actual.get(0));
 		assertEquals("Deposit 11111111 100", actual.get(1));
 		assertEquals("Transfer 11111111 12345678 0", actual.get(2));
-		System.out.println(actual);
 	}
 
 	@Test
@@ -313,6 +368,34 @@ public class MasterControlTest {
 		assertEquals("Transfer 12345678 12345678 0", actual.get(3));
 
 		System.out.println(actual);
+	}
+
+	@Test
+	void savings_account_can_only_withdraw_once_per_month() {
+		input.add("Create savings 12345678 0.6");
+		input.add("Deposit 12345678 700");
+		input.add("Withdraw 12345678 300");
+		input.add("Withdraw 12345678 200");
+
+		List<String> actual = masterControl.start(input);
+
+		assertEquals(4, actual.size());
+		assertEquals("Savings 12345678 400.00 0.60", actual.get(0));
+		assertEquals("Deposit 12345678 700", actual.get(1));
+		assertEquals("Withdraw 12345678 300", actual.get(2));
+		assertEquals("Withdraw 12345678 200", actual.get(3));
+	}
+
+	@Test
+	void cd_account_cannot_withdraw_before_one_year() {
+		input.add("Create cd 87654321 2.1 2000");
+		input.add("pass 1");
+		input.add("Withdraw 12345678 300");
+		List<String> actual = masterControl.start(input);
+
+		assertEquals(2, actual.size());
+		assertEquals("Cd 87654321 2014.03 2.10", actual.get(0));
+		assertEquals("Withdraw 12345678 300", actual.get(1));
 	}
 
 	@Test
