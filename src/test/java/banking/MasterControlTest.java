@@ -20,8 +20,9 @@ public class MasterControlTest {
 	void setUp() {
 		input = new ArrayList<>();
 		Bank bank = new Bank();
-		masterControl = new MasterControl(new CommandValidator(bank), new CommandProcessor(bank),
-				new CommandStorage(bank));
+		CommandStorage commandStorage = new CommandStorage(bank);
+		masterControl = new MasterControl(new CommandValidator(bank), new CommandProcessor(bank), commandStorage,
+				new GetOutput(bank, commandStorage));
 	}
 
 	private void assertSingleCommand(String command, List<String> actual) {

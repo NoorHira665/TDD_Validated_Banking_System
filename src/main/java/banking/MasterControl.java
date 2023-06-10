@@ -6,12 +6,14 @@ public class MasterControl {
 	private CommandProcessor commandProcessor;
 	private CommandValidator commandValidator;
 	private CommandStorage commandStorage;
+	private GetOutput getOutput;
 
 	public MasterControl(CommandValidator commandValidator, CommandProcessor commandProcessor,
-			CommandStorage commandStorage) {
+			CommandStorage commandStorage, GetOutput getOutput) {
 		this.commandProcessor = commandProcessor;
 		this.commandStorage = commandStorage;
 		this.commandValidator = commandValidator;
+		this.getOutput = getOutput;
 	}
 
 	public List<String> start(List<String> input) {
@@ -23,7 +25,7 @@ public class MasterControl {
 				commandStorage.addInvalidCommand(command);
 			}
 		}
-		return commandStorage.outputResult();
+		return getOutput.outputResult();
 	}
 
 }

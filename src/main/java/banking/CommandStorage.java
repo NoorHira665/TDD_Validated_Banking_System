@@ -1,7 +1,5 @@
 package banking;
 
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -52,18 +50,6 @@ public class CommandStorage {
 		}
 	}
 
-	protected String formatAccountStatus(String accountID) {
-		DecimalFormat decimalFormat = new DecimalFormat("0.00");
-		decimalFormat.setRoundingMode(RoundingMode.FLOOR);
-
-		Account account = bank.getAccountById(accountID);
-		double balance = account.getBalance();
-		double apr = account.getApr();
-		String formattedBalance = decimalFormat.format(balance);
-		String formattedAPR = decimalFormat.format(apr);
-		return account.getAccountType() + " " + account.getID() + " " + formattedBalance + " " + formattedAPR;
-	}
-
 	protected String formatValidCommand(String[] validCommand) {
 		String firstWord = validCommand[0];
 		String formattedFirstWord = firstWord.substring(0, 1).toUpperCase() + firstWord.substring(1).toLowerCase();
@@ -73,19 +59,6 @@ public class CommandStorage {
 			formattedString.append(" ").append(validCommand[i]);
 		}
 		return formattedString.toString();
-	}
-
-	public List<String> outputResult() {
-		List<String> output = new ArrayList<>();
-		for (String accountID : bank.getAccountOrder()) {
-			String formattedStatus = formatAccountStatus(accountID);
-			output.add(formattedStatus);
-			if (validCommands.containsKey(accountID)) {
-				output.addAll(validCommands.get(accountID));
-			}
-		}
-		output.addAll(invalidCommands);
-		return output;
 	}
 
 }
