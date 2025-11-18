@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.CommandValidatorTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.029">
+  <properties/>
+  <testcase name="valid_command()" classname="banking.CommandValidatorTest" time="0.003"/>
+  <testcase name="ID_does_not_accept_float_digits()" classname="banking.CommandValidatorTest" time="0.001"/>
+  <testcase name="only_one_command_component()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="ID_rejects_below_lower_boundary()" classname="banking.CommandValidatorTest" time="0.001"/>
+  <testcase name="ID_does_not_accept_non_decimal_digits()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="ID_rejects_after_upper_boundary()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="command_does_not_accept_whitespace_between_it()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="command_action_not_valid()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="only_three_command_components()" classname="banking.CommandValidatorTest" time="0.001"/>
+  <testcase name="ID_accepts_upper_boundary()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="command_action_only_has_chars()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="command_action_is_case_insensitive()" classname="banking.CommandValidatorTest" time="0.001"/>
+  <testcase name="command_action_missing()" classname="banking.CommandValidatorTest" time="0.001"/>
+  <testcase name="command_accept_whitespace_at_end()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="only_two_command_components()" classname="banking.CommandValidatorTest" time="0.001"/>
+  <testcase name="ID_does_not_accept_negative_digits()" classname="banking.CommandValidatorTest" time="0.002"/>
+  <testcase name="command_action_does_not_accept_whitespace_before_it()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="ID_accepts_lower_boundary()" classname="banking.CommandValidatorTest" time="0.0"/>
+  <testcase name="ID_does_not_accept_less_than_8_digits()" classname="banking.CommandValidatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.GetOutputTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.058">
+  <properties/>
+  <testcase name="correct_account_state_is_output()" classname="banking.GetOutputTest" time="0.041"/>
+  <testcase name="output_is_empty_initially()" classname="banking.GetOutputTest" time="0.0"/>
+  <testcase name="output_account_state_transaction_history_and_invalid_commands()" classname="banking.GetOutputTest" time="0.006"/>
+  <testcase name="account_state_is_correct_with_one_transaction_history()" classname="banking.GetOutputTest" time="0.001"/>
+  <testcase name="valid_command_first_word_formatted()" classname="banking.GetOutputTest" time="0.0"/>
+  <testcase name="output_two_account_states_with_transaction_histories()" classname="banking.GetOutputTest" time="0.001"/>
+  <testcase name="one_account_state_is_correct_with_two_transaction_histories()" classname="banking.GetOutputTest" time="0.001"/>
+  <testcase name="valid_create_commands_not_part_of_transaction_history()" classname="banking.GetOutputTest" time="0.001"/>
+  <testcase name="can_output_two_account_states()" classname="banking.GetOutputTest" time="0.002"/>
+  <system-out><![CDATA[[Savings 12345678 500.23 2.01, Deposit 12345678 500, Deposit 12345678 500, blah, create]
+[Savings 12345678 500.23 2.01, Deposit 12345678 500]
+[Savings 12345678 500.23 2.01, Deposit 12345678 500, Deposit 12345678 500]
+[Savings 12345678 500.23 2.01, Checking 87654321 500.23 2.01]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

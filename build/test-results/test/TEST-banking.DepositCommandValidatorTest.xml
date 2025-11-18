@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.DepositCommandValidatorTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.027">
+  <properties/>
+  <testcase name="deposit_amount_accepts_min_value_for_savings()" classname="banking.DepositCommandValidatorTest" time="0.003"/>
+  <testcase name="deposit_command_does_not_have_enough_components()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_amount_accepts_below_max_value_for_checking()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_command_needs_to_exist()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="cd_cannot_deposit()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_command_cant_have_whitespace_between()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_cant_be_more_than_max_value_for_savings()" classname="banking.DepositCommandValidatorTest" time="0.004"/>
+  <testcase name="deposit_command_is_valid()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_accepts_below_max_value_for_savings()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_must_be_digits()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_cant_be_more_than_max_value_for_checking()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_command_can_have_whitespace_at_end()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="cant_deposit_without_adding_account_in_bank()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_amount_accepts_above_min_value_for_savings()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_command_cant_have_whitespace_before_it()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_command_is_case_insensitive()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_can_be_zero_for_checking()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_accepts_max_value_for_checking()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_amount_cant_be_negative_for_checking()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_amount_accepts_max_value_for_savings()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_command_has_extra_components()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <testcase name="deposit_amount_cant_be_negative_for_savings()" classname="banking.DepositCommandValidatorTest" time="0.0"/>
+  <testcase name="deposit_command_cannot_have_typos()" classname="banking.DepositCommandValidatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

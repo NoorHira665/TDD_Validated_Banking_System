@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.AccountTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.023">
+  <properties/>
+  <testcase name="withdrawing_equal_to_balance_returns_zero()" classname="banking.AccountTest" time="0.016"/>
+  <testcase name="account_apr_is_supplied_value()" classname="banking.AccountTest" time="0.001"/>
+  <testcase name="account_returns_age()" classname="banking.AccountTest" time="0.001"/>
+  <testcase name="money_can_be_withdrawn_from_account()" classname="banking.AccountTest" time="0.001"/>
+  <testcase name="money_can_be_deposited_to_account()" classname="banking.AccountTest" time="0.001"/>
+  <testcase name="can_withdraw_twice_from_account()" classname="banking.AccountTest" time="0.001"/>
+  <testcase name="withdrawing_more_than_balance_returns_zero()" classname="banking.AccountTest" time="0.0"/>
+  <testcase name="can_deposit_twice_in_account()" classname="banking.AccountTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

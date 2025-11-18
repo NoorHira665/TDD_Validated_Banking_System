@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.MasterControlTest" tests="32" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.062">
+  <properties/>
+  <testcase name="savings_account_can_only_withdraw_once_per_month()" classname="banking.MasterControlTest" time="0.003"/>
+  <testcase name="cd_account_cannot_withdraw_before_one_year()" classname="banking.MasterControlTest" time="0.004"/>
+  <testcase name="can_create_account_with_a_previously_closed_account_id()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_create_an_account_that_is_not_an_eight_digit_number()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="display_transfer_transactions_of_removed_account_if_part_of_transfer()" classname="banking.MasterControlTest" time="0.004"/>
+  <testcase name="display_transactions_of_only_new_account_if_made_with_previously_used_id()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="valid_deposit_command_stored_and_works()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="pass_time_empty_account_removed_and_no_transaction_history_displayed()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="sample_make_sure_this_passes_unchanged_or_you_will_fail()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_deposit_more_than_a_thousand_into_checking_accounts()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="typo_in_create_command_is_invalid()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_deposit_into_cd_account()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="valid_withdraw_command_stored_and_works()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="pass_time_with_multiple_accounts_present()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="invalid_commands_output_as_a_list()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="valid_create_command_creates_account_and_stores_transaction_history_with_invalid_command_at_end()" classname="banking.MasterControlTest" time="0.003"/>
+  <testcase name="valid_create_command_creates_account_and_stores_transaction_history()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="transfer_transaction_does_not_show_up_if_both_accounts_removed()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_withdraw_more_than_four_hundred_from_checking_accounts()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="cannot_transfer_between_the_same_account()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_withdraw_from_account_that_does_not_exist()" classname="banking.MasterControlTest" time="0.003"/>
+  <testcase name="cannot_open_cd_account_without_balance()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="two_commands_with_typos_invalid()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="can_transfer_between_different_accounts()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_deposit_more_than_twenty_five_hundred_dollars_into_savings()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="no_two_accounts_with_same_id_created()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="valid_create_commands_create_two_accounts_and_stores_transaction_history_with_invalid_command_at_end()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="typo_in_deposit_command_is_invalid()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="creating_accounts_with_same_id_invalid()" classname="banking.MasterControlTest" time="0.0"/>
+  <testcase name="cannot_withdraw_more_than_thousand_dollars_from_savings()" classname="banking.MasterControlTest" time="0.001"/>
+  <testcase name="cannot_deposit_into_account_that_does_not_exist()" classname="banking.MasterControlTest" time="0.002"/>
+  <testcase name="transferring_between_same_account_is_invalid()" classname="banking.MasterControlTest" time="0.001"/>
+  <system-out><![CDATA[[Savings 12345678 0.00 2.00]
+[Checking 12345678 100.10 1.24, Deposit 12345678 100, Cd 87654321 2014.03 2.10]
+[]
+[Checking 12345678 50.00 1.24, Deposit 12345678 100, Withdraw 12345678 50, Create savings 12345678 2.00]
+[Checking 12345678 100.00 1.24, Deposit 12345678 100, Savings 87654321 0.00 2.00, Transfer 12345678 12345678 0]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

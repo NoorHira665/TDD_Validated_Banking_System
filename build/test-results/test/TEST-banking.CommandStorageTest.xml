@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.CommandStorageTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.022">
+  <properties/>
+  <testcase name="transfer_commands_added_to_both_accounts_transaction_history()" classname="banking.CommandStorageTest" time="0.012"/>
+  <testcase name="size_of_invalid_command_list_is_two_when_two_commands_added()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="two_valid_commands_stored_for_two_ids()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="invalid_commands_list_is_empty_at_start()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="valid_command_can_be_stored_for_one_id()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="create_commands_not_added_to_valid_commands()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="can_add_two_invalid_commands_to_storage()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="invalid_command_is_stored()" classname="banking.CommandStorageTest" time="0.001"/>
+  <testcase name="size_of_invalid_command_list_is_one_when_one_command_added()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="two_valid_commands_are_stored_for_an_id()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="valid_command_list_is_empty_at_start()" classname="banking.CommandStorageTest" time="0.0"/>
+  <testcase name="valid_commands_stored_for_two_ids()" classname="banking.CommandStorageTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

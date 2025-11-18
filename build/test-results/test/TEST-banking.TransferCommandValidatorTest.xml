@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.TransferCommandValidatorTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.015">
+  <properties/>
+  <testcase name="transfer_amount_can_be_zero()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_should_follow_deposit_rule_of_receiving_account()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="can_transfer_between_checking_accounts()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_command_cant_have_whitespace_between()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="can_transfer_between_savings_accounts()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_command_cant_have_whitespace_before_it()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="cant_transfer_between_same_account()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="account_ID_of_sending_account_should_be_valid()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="transfer_command_is_valid()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_amount_must_be_digits()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="account_ID_of_receiving_account_should_be_valid()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_command_is_case_insensitive()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="cant_transfer_without_adding_account_in_bank()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_amount_cant_be_negative()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="cd_cannot_transfer_to()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_command_does_not_have_enough_components()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="transfer_command_has_extra_components()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="transfer_should_follow_withdraw_rule_of_sending_account()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="transfer_command_needs_to_exist()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <testcase name="cd_cannot_transfer_from()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="transfer_command_cannot_have_typos()" classname="banking.TransferCommandValidatorTest" time="0.0"/>
+  <testcase name="can_transfer_between_saving_and_checking_accounts()" classname="banking.TransferCommandValidatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

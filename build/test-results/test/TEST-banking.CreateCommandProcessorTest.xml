@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.CreateCommandProcessorTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.018">
+  <properties/>
+  <testcase name="bank_contains_created_accounts()" classname="banking.CreateCommandProcessorTest" time="0.001"/>
+  <testcase name="created_checking_account_has_correct_account_type()" classname="banking.CreateCommandProcessorTest" time="0.001"/>
+  <testcase name="created_cd_account_has_correct_balance()" classname="banking.CreateCommandProcessorTest" time="0.006"/>
+  <testcase name="can_create_cd_account()" classname="banking.CreateCommandProcessorTest" time="0.002"/>
+  <testcase name="created_checking_account_has_supplied_APR()" classname="banking.CreateCommandProcessorTest" time="0.001"/>
+  <testcase name="created_checking_account_has_supplied_ID()" classname="banking.CreateCommandProcessorTest" time="0.0"/>
+  <testcase name="created_savings_account_has_correct_account_type()" classname="banking.CreateCommandProcessorTest" time="0.001"/>
+  <testcase name="created_cd_account_has_correct_account_type()" classname="banking.CreateCommandProcessorTest" time="0.0"/>
+  <testcase name="can_create_savings_account()" classname="banking.CreateCommandProcessorTest" time="0.0"/>
+  <testcase name="can_create_checking_account()" classname="banking.CreateCommandProcessorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

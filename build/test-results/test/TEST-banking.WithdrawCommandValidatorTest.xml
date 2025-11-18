@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="banking.WithdrawCommandValidatorTest" tests="28" skipped="0" failures="0" errors="0" timestamp="2025-11-18T22:12:16" hostname="ORINA" time="0.022">
+  <properties/>
+  <testcase name="withdraw_amount_cant_be_negative_for_checking()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="withdraw_command_needs_to_exist()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="CD_can_withdraw_equal_to_balance()" classname="banking.WithdrawCommandValidatorTest" time="0.004"/>
+  <testcase name="withdraw_amount_must_be_digits()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_can_be_zero_for_checking()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_command_cannot_have_typos()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_accepts_max_value_for_savings()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_accepts_below_max_value_for_savings()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="max_one_withdrawal_per_month_from_savings_account()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_accepts_min_value_for_savings()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="withdraw_command_cant_have_whitespace_before_it()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_accepts_above_min_value_for_savings()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="CD_withdrawal_invalid_if_age_below_12_months()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="CD_can_withdraw_more_than_balance()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="withdraw_command_cant_have_whitespace_between()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="withdrawal_command_is_valid()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="withdraw_amount_cant_be_more_than_max_value_for_savings()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="withdraw_amount_cant_be_negative_for_savings()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_command_is_case_insensitive()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="cant_withdraw_without_adding_account_in_bank()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="CD_cannot_withdraw_less_than_balance()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_command_has_extra_components()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="savings_account_can_withdraw_if_one_month_passed_after_previous_withdrawal()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <testcase name="CD_withdrawal_valid_if_age_above_12_months()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_accepts_max_value_for_checking()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_accepts_below_max_value_for_checking()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdraw_amount_cant_be_more_than_max_value_for_checking()" classname="banking.WithdrawCommandValidatorTest" time="0.0"/>
+  <testcase name="withdrawal_command_does_not_have_enough_components()" classname="banking.WithdrawCommandValidatorTest" time="0.001"/>
+  <system-out><![CDATA[1083.2149310823415
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
